@@ -1,5 +1,5 @@
-// Deploys the games and gives each one its subdomain. Run it after adding or removing a game.
-// Wrangler makes the Worker's subdomains match this list exactly, so it always sends every one.
+// Deploys the games and gives each one its subdomain. Run it after adding a game.
+// It always sends the full list. Removing a game also needs a check in Cloudflare: docs/runbook.md.
 import { spawnSync } from "node:child_process";
 import { listGames, root } from "./games.mjs";
 
