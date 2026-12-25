@@ -1,12 +1,13 @@
 {
-  "name": "ninth-salvo",
+  "name": "games",
   "version": "1.0.0",
   "private": true,
-  "description": "A futuristic roguelike deck builder played in the browser.",
+  "description": "Browser games, each on its own subdomain of games.leegold.com.",
   "scripts": {
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "deploy:redirect": "wrangler deploy --config games-redirect/wrangler.jsonc"
+    "check": "node scripts/check.mjs",
+    "new-game": "node scripts/new-game.mjs",
+    "domains": "node scripts/domains.mjs"
   },
   "devDependencies": {
     "wrangler": "4.173.1"
