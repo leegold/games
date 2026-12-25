@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ninth-salvo",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "ninth-salvo.games.leegold.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

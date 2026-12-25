@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Ninth Salvo: Depth Update</title>
+<meta name="description" content="Ninth Salvo is a futuristic roguelike deck builder played in the browser. You lead a squad of four across three sectors, playing up to five cards at a time to make number and operative patterns that multiply attack and shield. It looks like isometric voxel pixel art, with alien bosses, a long star map, shops, workshops, equipment, card modifiers and upgrades. Also known as a poker-style sci-fi card battler.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Jersey+15&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="boot"><h1>Ninth Salvo</h1><p id="bootmsg">Warming up the ship…</p></div>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="game" hidden>
+  <header id="top">
+    <div id="hp" class="stat"></div>
+    <div id="scrap" class="stat"></div>
+    <div id="rack" aria-label="Modules"></div>
+    <nav>
+      <button id="b-deck" class="ico" aria-label="Your deck" title="Your deck (D)"></button>
+      <button id="b-squad" class="ico" aria-label="Squad and equipment" title="Squad (Q)"></button>
+      <button id="b-pat" class="ico" aria-label="Pattern list" title="Patterns (P)"></button>
+      <button id="b-snd" class="ico" aria-label="Sound" title="Sound (M)"></button>
+      <button id="b-menu" class="ico" aria-label="Menu" title="Menu (Esc)"></button>
+    </nav>
+  </header>
+  <main id="field"><div id="tags"></div><div id="state"></div><div id="float" aria-hidden="true"></div><div id="banner" role="status"></div><div id="coach" hidden></div></main>
+  <section id="dock">
+    <div id="read" aria-live="polite"></div>
+    <p id="info"></p>
+    <div id="hand" role="group" aria-label="Your hand"></div>
+    <div id="bar">
+      <button id="b-sort" class="btn alt"></button>
+      <button id="b-cycle" class="btn alt"></button>
+      <button id="b-fire" class="btn main"></button>
+    </div>
+  </section>
+</div>
+<div id="sheet" hidden></div>
+<canvas id="cards" aria-hidden="true"></canvas>
+<script src="lib/three-0.160.0.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/voxels.js"></script>
+<script src="js/glyphs.js"></script>
+<script src="js/world.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
