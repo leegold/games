@@ -241,8 +241,10 @@ W.step = dt => {
   for (const f of Object.values(foes)) {
     if (f.dying) continue; const g = f.g; f.kick *= Math.exp(-dt * 8); f.white *= Math.exp(-dt * 10);
     const d = V.set(Math.sin(g.rotation.y), 0, Math.cos(g.rotation.y)).clone(), goal = f.pos.clone().addScaledVector(d, -f.kick * .35 + f.lunge * .9), y = g.position.y;
-    g.position.lerp(goal, 1 - Math.exp(-st * 14)); g.position.y = y > .05 ? Math.max(0, y - st * 16) : (g.userData.float ? .12 + Math.sin(t * 2 + f.ph) * .12 * calm : 0);
-    if (f.rise && y > .05 && g.position.y === 0) { f.rise = false; burst(f.pos.clone().setY(.1), 14, BIOMES[biome].floor, 2.6, 1.6); W.shake(.18); }
+    g.position.lerp(goal, 1 - Math.exp(-st * 14)); // drop in once, then stay down: from there floaters ease into their hover
+    const falling = !f.landed && y > .05; if (!falling) f.landed = true; f.hover = falling || !g.userData.float ? 0 : Math.min(1, (f.hover || 0) + st * 2);
+    g.position.y = falling ? Math.max(0, y - st * 16) : (.12 + Math.sin(t * 2 + f.ph) * .12 * calm) * f.hover;
+    if (f.rise && falling && g.position.y === 0) { f.rise = false; burst(f.pos.clone().setY(.1), 14, BIOMES[biome].floor, 2.6, 1.6); W.shake(.18); }
     const sq = Math.sin(t * 2.8 + f.ph) * .035 * calm + f.kick * .12; g.scale.set(f.size * (1 + sq * .6), f.size * (1 - sq), f.size * (1 + sq * .6));
     g.children.forEach(m => { if (m.material.emissive) m.material.emissive.setScalar(f.white > .3 ? f.white * .9 : 0); });
     if (f.burn && Math.random() < dt * 26) burst(f.pos.clone().add(new THREE.Vector3(rand(-.5, .5), rand(.2, 1.4), rand(-.5, .5))), 1, [Math.random() < .5 ? '#f0602f' : '#ffe08a'], .3, 3, .12, .6);
