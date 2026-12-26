@@ -66,6 +66,7 @@ It is a page like any game, in `games/golden-games/`. Try it at `http://localhos
 - **Add news:** put a line at the top of `NEWS` in `js/games.js`, dated the day of the release.
 - **Add a game:** add it to `GAMES` in `js/games.js`, lower `MIST` by one, and give it an island in `js/islands.js`.
 - **Ninth Salvo's models:** `js/ninth-salvo-models.js` is a copy of that game's `voxels.js`. Copy it again if those models change.
+- **The guide:** `guide/index.html`, at https://games.leegold.com/guide/. It is based on William Foster's guide, retold with permission, so keep the credit and links to William's sites. Links between the two pages start with `/`, because the Worker's `<base>` tag would misdirect a relative one; `data-file` is only for the claude.ai preview.
 
 The folder's name is set as `HOME` in both `worker.js` and `scripts/games.mjs`.
 

@@ -15,6 +15,11 @@ export default {
 
     const path = `/${name}${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`;
     const response = await env.ASSETS.fetch(new Request(new URL(path + url.search, url), request));
+    // A page in a folder needs its closing slash, so send /guide to /guide/.
+    if (response.status === 404 && /\/[a-z0-9-]+$/.test(url.pathname)) {
+      const page = await env.ASSETS.fetch(new URL(`${path}/index.html`, url));
+      if (page.ok) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
+    }
     if (!response.headers.get("Content-Type")?.startsWith("text/html")) return response;
 
     const base = path.slice(0, path.lastIndexOf("/") + 1);

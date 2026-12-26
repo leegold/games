@@ -1,4 +1,5 @@
-/* Golden Games: a quiet original tune made live with Web Audio. Off until the Music button is pressed.
+/* Golden Games: a quiet original tune made live with Web Audio. On by default.
+   Browsers hold sound back until the first tap, click or key press, so it starts then. Turning it off is remembered.
    Four slow chords in D, a soft pluck that wanders, and a high bell now and then. */
 (function () {
 'use strict';
@@ -12,6 +13,7 @@ function note(type, f, t, len, vol, att, wet) {
   o.connect(g); g.connect(out); if (wet) g.connect(echo); o.start(t); o.stop(t + len + .05);
 }
 function plan() {
+  if (ac.state !== 'running') return; // still waiting for the first touch
   if (next < ac.currentTime) next = ac.currentTime + .05;
   while (next < ac.currentTime + .4) {
     const i = step % 8, bar = step >> 3, ch = CHORDS[bar % 8], t = next;
@@ -27,5 +29,17 @@ function start() {
 }
 const sync = () => { if (!ac) return; const go = on && !document.hidden; clearInterval(timer); out.gain.setTargetAtTime(go ? .75 : 0, ac.currentTime, .25); if (go) { ac.resume(); plan(); timer = setInterval(plan, 120); } else setTimeout(() => { if (!on || document.hidden) ac.suspend(); }, 1200); };
 document.addEventListener('visibilitychange', sync);
-window.GG.music = { toggle() { if (!ac) { if (!(window.AudioContext || window.webkitAudioContext)) return false; start(); } on = !on; sync(); return on; }, state: () => ac && { on, state: ac.state, gain: out.gain.value, step } };
+const button = document.getElementById('music'), KEY = 'golden-games.music', can = !!(window.AudioContext || window.webkitAudioContext);
+const show = () => button.setAttribute('aria-pressed', on);
+function set(v) { on = v && can; if (on && !ac) start(); sync(); show(); }
+button.onclick = () => { set(!on); try { localStorage.setItem(KEY, on ? 'on' : 'off'); } catch (e) {} };
+let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+// Keep trying on each touch or key until the browser lets the sound through. The Music button looks after itself.
+const EVENTS = ['pointerup', 'click', 'keydown'], nudge = e => {
+  if (ac && ac.state === 'running') return EVENTS.forEach(n => removeEventListener(n, nudge, true));
+  if (on && !button.contains(e.target) && !(e.key && e.key.toLowerCase() === 'm')) sync();
+};
+EVENTS.forEach(n => addEventListener(n, nudge, true));
+set(saved !== 'off');
+window.GG.music = { state: () => ac && { on, state: ac.state, gain: out.gain.value, step } };
 })();

@@ -8,6 +8,7 @@ One Cloudflare Worker, named `games`, serves every game and the landing page at 
 |-|-|
 | `<name>.games.leegold.com` | The game in `games/<name>/` |
 | `games.leegold.com` | The landing page in `games/golden-games/` |
+| `games.leegold.com/guide/` | The guide in `games/golden-games/guide/`. `/guide` redirects to it |
 | A path that doesn't exist in a game or the landing page | 404 |
 
 ## What happens when someone opens a game

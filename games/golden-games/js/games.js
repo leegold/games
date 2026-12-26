@@ -9,6 +9,7 @@ window.GG = {
   MIST: 2,
   // Newest first, one line per release. Dates are year-month-day.
   NEWS: [
+    { date: '2026-12-26', game: 'Make your own', line: 'New guide: make a browser game by describing it to Claude.' },
     { date: '2026-12-26', game: 'Ninth Salvo', line: 'The F key now fires, and floating enemies hover smoothly.' },
     { date: '2026-12-25', game: 'Ninth Salvo', line: 'Depth update: sectors twice as long, squad equipment, and new cards, enemies and bosses.' },
     { date: '2026-12-24', game: 'Ninth Salvo', line: 'First release: four operatives, three sectors and the Murmur.' },

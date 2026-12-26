@@ -20,6 +20,8 @@ function land(R, cap, rock, seed, height = () => 0) {
   m.castShadow = m.receiveShadow = true; return m;
 }
 
+GG.land = land; // the guide's islands use it too
+
 /* ---------- Ninth Salvo: nine shots, then the next wave lands ---------- */
 const LOOP = 13;
 GG.ISLANDS = {

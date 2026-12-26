@@ -37,7 +37,7 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 #next::before{transform:scaleX(-1)}
 :is(#play,#go button,.out):focus-visible{outline:0;clip-path:none;box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--cream)}
 #news{padding-block:clamp(36px,5vw,68px)}
-#news h2,#about h2{font:400 clamp(36px,4vw,48px)/1 'Jersey 15',monospace;color:#fff;margin-bottom:20px}
+#news h2,#about h2,#make h2{font:400 clamp(36px,4vw,48px)/1 'Jersey 15',monospace;color:#fff;margin-bottom:20px}
 /* A timber board with paper notes, sunlit from the left like the islands. */
 #board{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;padding:22px;background:repeating-linear-gradient(#a8683f 0 46px,#8c5236 46px 50px);border:8px solid #6d3d35;border-left-color:#e8a45c;border-top-color:#d48c50}
 #board li{background:#fff0d2;color:var(--ink);padding:26px 20px 20px;position:relative;box-shadow:6px 6px 0 #6b3b36aa}
@@ -45,16 +45,17 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 #board .d{font-size:15px;color:#74506a;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:30px}
 #board b{font-size:14px;background:#6b2f5c;color:#fff;padding:2px 8px}
 #board h3{margin:2px 0 4px;font:400 28px/1 'Jersey 15',monospace}
+#make{background:#46345f;padding-block:clamp(36px,4.5vw,60px)}
 #about{background:var(--deep);padding-block:clamp(40px,5vw,72px)}
-#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 48px}
-#about p{max-width:66ch;text-wrap:pretty}#about p+p{margin-top:22px}
+#about .wrap,#make .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px 48px}
+#about p,#make p{max-width:66ch;text-wrap:pretty}#about p+p,#make p+p{margin-top:22px}
 footer{background:var(--deep);color:var(--mauve);font-size:15px;padding-bottom:36px}
 @media(max-width:760px){
  #top{padding:14px 12px 0 16px}nav a,nav button{padding-inline:8px}
  #card{inset-block-end:22px;padding-inline:18px}#card>*{max-width:none}
  #info h2{margin-bottom:6px}#info p{font-size:16px;line-height:1.4}#info dl{margin-top:8px}#info dd{font-size:16px}#go{margin-top:14px}#play{max-width:340px}
  #sky{height:96svh;min-height:600px}
- #about .wrap{grid-template-columns:minmax(0,1fr)}
+ #about .wrap,#make .wrap{grid-template-columns:minmax(0,1fr)}
  #board{padding:14px;gap:14px}
 }
 @media(max-height:480px) and (orientation:landscape){#sky{min-height:380px;height:100svh}#card{inset-block-end:14px}#card>*{max-width:340px}#info h2{font-size:36px;margin-bottom:4px}#info p{font-size:15px;line-height:1.35}#info dl{margin-top:6px}#info dd,#info dt{line-height:1.2}#go{margin-top:10px}}

@@ -13,8 +13,9 @@
   <h1><span class="sr">Golden Games</span><canvas id="mark" aria-hidden="true"></canvas></h1>
   <nav aria-label="Page">
     <a href="#news">News<span id="fresh" hidden></span></a>
+    <a href="/guide/" data-file="guide/index.html">Guide</a>
     <a href="#about">About</a>
-    <button id="music" aria-pressed="false" title="Music (M)"><i aria-hidden="true"></i>Music</button>
+    <button id="music" aria-pressed="true" title="Music (M)"><i aria-hidden="true"></i>Music</button>
   </nav>
 </header>
 <main>
@@ -35,6 +36,15 @@
       <ol id="board"></ol>
     </div>
   </section>
+  <section id="make" aria-labelledby="makeh">
+    <div class="wrap">
+      <h2 id="makeh">Make your own game</h2>
+      <div>
+        <p>You can build a browser game by describing it to Claude, with no code to write. This step-by-step guide goes from the first sentence to a game on your own web address. It relies almost exclusively on William Foster's excellent guide.</p>
+        <p><a class="out" href="/guide/" data-file="guide/index.html">Read the guide</a></p>
+      </div>
+    </div>
+  </section>
   <section id="about" aria-labelledby="abouth">
     <div class="wrap">
       <h2 id="abouth">Made by Lee Goldsworthy</h2>
@@ -48,6 +58,7 @@
 <footer><div class="wrap">Every game works by touch, keyboard or mouse, and saves your progress in your browser.</div></footer>
 <script src="js/games.js"></script>
 <script src="js/main.js"></script>
+<script src="js/mark.js"></script>
 <script src="lib/three-0.160.0.min.js"></script>
 <script src="js/ninth-salvo-models.js"></script>
 <script src="js/islands.js"></script>
