@@ -4,6 +4,9 @@ import { fileURLToPath } from "node:url";
 export const root = fileURLToPath(new URL("..", import.meta.url));
 export const gamesDir = fileURLToPath(new URL("../games", import.meta.url));
 
+// The landing page's folder, served at games.leegold.com instead of a subdomain. Also in worker.js.
+export const HOME = "golden-games";
+
 // A folder name becomes a subdomain, so it has to be a valid one.
 export const validName = (name) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(name);
 

@@ -1,6 +1,6 @@
 # Decisions
 
-Why the project is built this way, and what would change each choice. All made on 2026-12-25.
+Why the project is built this way, and what would change each choice. Made on 2026-12-25 unless noted.
 
 ## One repo for all the games
 
@@ -37,7 +37,7 @@ The Worker adds a `<base>` tag so that a game's files are served without using W
 
 ## Subdomains, not folders on one address
 
-`ninth-salvo.games.leegold.com`, not `games.leegold.com/ninth-salvo`. Each game gets its own browser storage, so saves can't collide, and `games.leegold.com` stays free for an index page.
+`ninth-salvo.games.leegold.com`, not `games.leegold.com/ninth-salvo`. Each game gets its own browser storage, so saves can't collide, and `games.leegold.com` is free for the landing page.
 
 `ninth-salvo` was chosen over `ninthsalvo` and `salvo` because it matches the title and reads clearly.
 
@@ -49,8 +49,15 @@ Games are plain files, served as they are in the repo. A game that needs a build
 
 The source can be read, but nobody else has permission to reuse it. Adding a licence later is easy; taking one back isn't.
 
+## The landing page is a folder in games/
+
+Golden Games, the landing page, sits beside the games in `games/golden-games/` and is served at `games.leegold.com`. It gets the same local testing, deploys and free static files as a game, and needs only its name set as `HOME` in two places. Decided on 2026-12-26.
+
+- **Instead of:** a separate Worker or folder, which would mean a second setup for one page.
+
 # History
 
+- Until 2026-12-26, `games.leegold.com` redirected to `https://leegold.com/`.
 - Ninth Salvo began as a Claude artifact, "Ninth Salvo: Depth Update", and was copied here on 2026-12-25. The only change was turning its `claude:search` tag into a standard page description. The artifact is now a separate copy.
 - The repo was called `ninth-salvo` for its first commit. GitHub redirects the old name. Don't create another `leegold/ninth-salvo` repo, because that would break the redirect.
 - That first commit also holds the original setup: one Worker for the game and another, `games-redirect`, for the redirect. The `games` Worker replaced both, and they were deleted.

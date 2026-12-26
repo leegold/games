@@ -21,14 +21,14 @@ npm may warn that it skipped install scripts for `esbuild` and `workerd`. Everyt
 3. Check the points below.
 4. Run `npm run dev` and play it at `http://<name>.localhost:8787`.
 5. Put it live: `npm run domains`.
-6. Add it to the table in `README.md`, then commit and push.
+6. Add it to the table in `README.md` and to the [landing page](#change-the-landing-page), then commit and push.
 7. Open `https://<name>.games.leegold.com`. A new certificate can take a few minutes.
 
 What a game needs to work here:
 
 - **Relative links:** `js/main.js`, not `/js/main.js`. A link starting with `/` works but uses up Worker requests.
 - **No `<base>` tag of its own.** The Worker adds one, and the first in the page wins.
-- **No `#name` links or SVG `url(#name)` references that assume the page's own address.** The added `<base>` makes them point at `/<name>/#name`. Use JavaScript to scroll, or test them carefully.
+- **No SVG `url(#name)` references, or `#name` links added by JavaScript.** The added `<base>` makes them point at `/<name>/#name`. `#name` links written in the HTML are fine, because the Worker corrects them.
 - **No server code.** Games are static files. One that needs a server or a database needs a new design.
 - **Nothing that only works inside claude.ai**, such as `window.claude`, unless the game copes without it. Ninth Salvo does.
 
@@ -51,7 +51,7 @@ If the site is badly broken, `npx wrangler rollback` returns to the previous ver
 
 ## Remove a game
 
-1. Delete `games/<name>/` and its row in `README.md`, then commit and push. Its address now returns a 404.
+1. Delete `games/<name>/`, its row in `README.md` and its entry on the [landing page](#change-the-landing-page), then commit and push. Its address now returns a 404.
 2. In Cloudflare, open **Workers & Pages → games → Domains** and remove `<name>.games.leegold.com`.
 3. Optionally delete its certificate under **leegold.com → SSL/TLS → Edge Certificates**. Cloudflare [doesn't remove it for you](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
@@ -59,9 +59,15 @@ If the site is badly broken, `npx wrangler rollback` returns to the previous ver
 
 Treat it as adding the new name and removing the old one. Players lose their saves, and old links stop working.
 
-## Replace the games.leegold.com redirect with a page
+## Change the landing page
 
-The redirect is the `if (!name)` block in `worker.js`. Return a page there instead. Browsers keep the old redirect for up to an hour.
+It is a page like any game, in `games/golden-games/`. Try it at `http://localhost:8787`, then commit and push.
+
+- **Add news:** put a line at the top of `NEWS` in `js/games.js`, dated the day of the release.
+- **Add a game:** add it to `GAMES` in `js/games.js`, lower `MIST` by one, and give it an island in `js/islands.js`.
+- **Ninth Salvo's models:** `js/ninth-salvo-models.js` is a copy of that game's `voxels.js`. Copy it again if those models change.
+
+The folder's name is set as `HOME` in both `worker.js` and `scripts/games.mjs`.
 
 ## Renew the deploy token
 

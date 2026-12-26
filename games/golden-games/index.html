@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Golden Games</title>
+<meta name="description" content="Original 3D pixel-art games that run in your browser, by touch, keyboard or mouse. Pick an island and play.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Rethink+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+  <h1><span class="sr">Golden Games</span><canvas id="mark" aria-hidden="true"></canvas></h1>
+  <nav aria-label="Page">
+    <a href="#news">News<span id="fresh" hidden></span></a>
+    <a href="#about">About</a>
+    <button id="music" aria-pressed="false" title="Music (M)"><i aria-hidden="true"></i>Music</button>
+  </nav>
+</header>
+<main>
+  <section id="sky" aria-label="Games">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div id="card">
+      <div id="info" aria-live="polite"></div>
+      <div id="go">
+        <a id="play" href="https://ninth-salvo.games.leegold.com">Play Ninth Salvo</a>
+        <button id="prev" aria-label="Previous island" title="Previous island (left arrow)"></button>
+        <button id="next" aria-label="Next island" title="Next island (right arrow)"></button>
+      </div>
+    </div>
+  </section>
+  <section id="news" aria-labelledby="newsh">
+    <div class="wrap">
+      <h2 id="newsh">News board</h2>
+      <ol id="board"></ol>
+    </div>
+  </section>
+  <section id="about" aria-labelledby="abouth">
+    <div class="wrap">
+      <h2 id="abouth">Made by Lee Goldsworthy</h2>
+      <div>
+        <p>Lee is a Fractional CTO and Principal Advisor at High Growth Tech in Perth, working with founders, operators and investors at software startups and scale-ups. Lee also co-runs OrchLab, which takes software teams from AI-assisted coding to productionised software factories. Before that came two decades in technology as an engineer, a founding CTO and CPO, and a scale-up CTO.</p>
+        <p><a class="out" href="https://leegold.com">Visit leegold.com</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Every game works by touch, keyboard or mouse, and saves your progress in your browser.</div></footer>
+<script src="js/games.js"></script>
+<script src="js/main.js"></script>
+<script src="lib/three-0.160.0.min.js"></script>
+<script src="js/ninth-salvo-models.js"></script>
+<script src="js/islands.js"></script>
+<script src="js/world.js"></script>
+<script src="js/music.js"></script>
+</body>
+</html>

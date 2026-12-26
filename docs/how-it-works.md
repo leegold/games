@@ -1,20 +1,20 @@
 # How it works
 
-One Cloudflare Worker, named `games`, serves every game and the `games.leegold.com` redirect.
+One Cloudflare Worker, named `games`, serves every game and the landing page at `games.leegold.com`.
 
 ## What each address does
 
 | Address | Result |
 |-|-|
 | `<name>.games.leegold.com` | The game in `games/<name>/` |
-| `games.leegold.com`, any path | 301 to `https://leegold.com/`, cached by browsers for an hour |
-| A path that doesn't exist in a game | 404 |
+| `games.leegold.com` | The landing page in `games/golden-games/` |
+| A path that doesn't exist in a game or the landing page | 404 |
 
 ## What happens when someone opens a game
 
 1. The browser asks for `https://ninth-salvo.games.leegold.com/`.
 2. `worker.js` takes `ninth-salvo` from the address and reads `games/ninth-salvo/index.html`.
-3. It adds `<base href="/ninth-salvo/">` to the page's `<head>`, so the page's relative links point at `/ninth-salvo/...`.
+3. It adds `<base href="/ninth-salvo/">` to the page's `<head>`, so the page's relative links point at `/ninth-salvo/...`. Links to a place in the same page, such as `#news`, get the page's own address in front so the tag doesn't redirect them.
 4. The browser asks for `/ninth-salvo/js/main.js` and the rest. Cloudflare serves those files directly, without running the Worker.
 
 Step 3 is there because of a limit. Cloudflare's free plan allows [100,000 Worker requests a day](https://developers.cloudflare.com/workers/platform/limits/#daily-requests) across the whole account, while [static files are free and unlimited](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). With the added tag, opening a game costs about one Worker request instead of one per file.
@@ -23,7 +23,8 @@ These also cost a Worker request:
 
 - a link that starts with `/`, such as `/js/main.js`, which still works
 - any missing file, including the `favicon.ico` a browser may ask for
-- every request to `games.leegold.com`
+
+The landing page works the same way: opening it costs about one Worker request.
 
 Every game's files can be reached from every game's subdomain, for example `/ninth-salvo/js/main.js` on another game's address. That is harmless, because they are all public.
 
@@ -62,7 +63,8 @@ The repo and its Actions logs are public. GitHub hides secret values in the logs
 | Path | Purpose |
 |-|-|
 | `games/<name>/` | One game: its whole site |
-| `worker.js` | Matches an address to a game, and handles the redirect |
+| `games/golden-games/` | The landing page |
+| `worker.js` | Matches an address to a game or the landing page |
 | `wrangler.jsonc` | The Worker's Cloudflare settings |
 | `scripts/games.mjs` | Lists and checks the games; the other scripts use it |
 | `scripts/check.mjs`, `new-game.mjs`, `domains.mjs` | The npm commands |

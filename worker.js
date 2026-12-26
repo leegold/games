@@ -1,24 +1,17 @@
 // Serves each folder in games/ on its own subdomain: games/<name>/ at <name>.games.leegold.com.
+// The landing page, games/golden-games/, is served at games.leegold.com itself.
 //
 // Only pages come through this Worker. It points each page's relative links at /<name>/, so
 // Cloudflare serves the scripts, styles and images directly, without a Worker request. Worker
 // requests are capped per day across the whole Cloudflare account.
 
-const HOME = "https://leegold.com/";
+const HOME = "golden-games"; // also in scripts/games.mjs
 const NAME = /^([a-z0-9-]+)\.(?:games\.leegold\.com|localhost)$/;
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const name = url.hostname.match(NAME)?.[1];
-
-    // games.leegold.com has no page yet. The one-hour cache lets a games index replace this.
-    if (!name) {
-      return new Response(null, {
-        status: 301,
-        headers: { Location: HOME, "Cache-Control": "public, max-age=3600" },
-      });
-    }
+    const name = url.hostname.match(NAME)?.[1] ?? HOME;
 
     const path = `/${name}${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`;
     const response = await env.ASSETS.fetch(new Request(new URL(path + url.search, url), request));
@@ -27,6 +20,8 @@ export default {
     const base = path.slice(0, path.lastIndexOf("/") + 1);
     return new HTMLRewriter()
       .on("head", { element: (head) => void head.prepend(`<base href="${base}">`, { html: true }) })
+      // The base tag would point a link like #news at another page, so spell out this one.
+      .on('a[href^="#"]', { element: (a) => void a.setAttribute("href", url.pathname + url.search + a.getAttribute("href")) })
       .transform(response);
   },
 };
