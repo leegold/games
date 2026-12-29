@@ -5,6 +5,7 @@ Browser games, each on its own subdomain of `games.leegold.com`, with a landing 
 | Game | Folder | Play |
 |-|-|-|
 | Ninth Salvo, a futuristic roguelike deck builder | [`games/ninth-salvo`](games/ninth-salvo) | https://ninth-salvo.games.leegold.com |
+| Tumbledown Gang, a falling-block puzzle with guns, set in the Wild West | [`games/tumbledown-gang`](games/tumbledown-gang) | https://tumbledown-gang.games.leegold.com |
 
 The landing page is in [`games/golden-games`](games/golden-games). Its list of games and its news are in `js/games.js`.
 
@@ -45,4 +46,4 @@ Later changes need only a push. Bringing in a Claude artifact, and what makes a 
 
 ## Third-party code
 
-Ninth Salvo and the landing page each include [three.js](https://threejs.org) 0.160.0, MIT licensed, and load their fonts from Google Fonts. The repo has no licence of its own, so others have no permission to reuse the games.
+Each game and the landing page include [three.js](https://threejs.org) 0.160.0, MIT licensed, and load their fonts from Google Fonts. The repo has no licence of its own, so others have no permission to reuse the games.
