@@ -5,14 +5,14 @@
 'use strict';
 const RD = globalThis.RD = globalThis.RD || {}, U = RD.rules = {};
 U.COLS = ['Ember', 'Lagoon', 'Orchid', 'Sun'];
-/* The dinosaurs. many: how many in the pack (per colour, unless wild). dur: seconds the attack takes on the table. */
+/* The dinosaurs. soft: the wording when dinosaurs are gentle. many: how many in the pack (per colour, unless wild). dur: seconds the attack takes on the table. */
 U.DINO = {
-  stomp: { name: 'Stomper', many: 2, dur: 3.3, text: 'The next player gets flattened and misses their turn.' },
-  club: { name: 'Clubtail', many: 2, dur: 3.2, text: 'Whacks the next player into a spin. Play goes back the other way.' },
-  raptor: { name: 'Raptors', many: 2, dur: 3.1, text: 'The next player is pounced on, takes 2 cards and misses their turn.' },
-  herd: { name: 'Stampede', many: 1, dur: 4.3, text: 'Everyone else is bowled over and takes 1 card.' },
+  stomp: { name: 'Stomper', many: 2, dur: 3.3, text: 'The next player gets flattened and misses their turn.', soft: 'Stamps a happy dance that bounces the next player so high they miss their turn.' },
+  club: { name: 'Clubtail', many: 2, dur: 3.2, text: 'Whacks the next player into a spin. Play goes back the other way.', soft: 'Swishes its tail and twirls the next player like a dancer. Play goes back the other way.' },
+  raptor: { name: 'Raptors', many: 2, dur: 3.1, text: 'The next player is pounced on, takes 2 cards and misses their turn.', soft: 'The next player gets a tickle, takes 2 cards and is giggling too much to have their turn.' },
+  herd: { name: 'Stampede', many: 1, dur: 4.3, text: 'Everyone else is bowled over and takes 1 card.', soft: 'A dinosaur parade! Everyone else jumps for joy and takes 1 card.' },
   honk: { name: 'Honker', many: 4, wild: 1, dur: 2.6, text: 'Goes on anything. You choose the next colour.' },
-  rex: { name: 'Rex', many: 4, wild: 1, dur: 4.4, text: 'Goes on anything. The next player is chomped, takes 4 cards and misses their turn. You choose the colour.' },
+  rex: { name: 'Rex', many: 4, wild: 1, dur: 4.4, text: 'Goes on anything. The next player is chomped, takes 4 cards and misses their turn. You choose the colour.', soft: 'Goes on anything. The next player gets a big sloppy lick, takes 4 cards and misses their turn. You choose the colour.' },
   snatch: { name: 'Snatcher', many: 3, wild: 1, dur: 4.4, text: 'Goes on anything. Swaps your hand with a player you choose. The colour stays.' } };
 U.TOP = 8; U.HAND = 7; U.MAX = 6;
 U.DUR = { deal: 1.9, play: .6, draw: .55, compy: 2.8, roar: .5, win: 3.4 };

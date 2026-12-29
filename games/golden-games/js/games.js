@@ -18,6 +18,7 @@ window.GG = {
   MIST: 0,
   // Newest first, one line per release. Dates are year-month-day.
   NEWS: [
+    { date: '2026-12-29', game: 'Roar Deal', line: 'Gentle dinosaurs: a switch for young children that swaps bites and roars for licks, tickles and giggles.' },
     { date: '2026-12-29', game: 'Roar Deal', line: 'First release: a card game for up to six, where the dinosaurs you play run in and chomp your friends.' },
     { date: '2026-12-29', game: 'Cinderwire', line: 'Play together: put the war on a shared screen, and up to four friends join from their phones with a code.' },
     { date: '2026-12-29', game: 'Cinderwire', line: 'First release: one full war, played alone beside a computer ally, as the Resistance or the Robots.' },
