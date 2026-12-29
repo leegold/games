@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Cinderwire</title>
+<meta name="description" content="Cinderwire is a strategy game played in the browser: a turn-based war over a ruined city at dusk, with short real-time battles. You command the Resistance or the Robots beside a computer ally, capture linked districts, play order cards and race to collect 20 lumen. Battles can run on automatic or be commanded squad by squad. A 3D war game in the spirit of classic territory board games and siege strategy games.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="boot"><h1>Cinderwire</h1><p id="bootmsg">Lighting the city…</p></div>
+<div id="game" hidden>
+  <header id="top">
+    <div id="race" role="img"></div>
+    <div id="purse"></div>
+    <nav><button id="b-help" class="ico" aria-label="How to play" title="How to play (H)"></button><button id="b-snd" class="ico" aria-label="Sound" title="Sound (M)"></button><button id="b-menu" class="ico" aria-label="Menu" title="Menu (Esc)"></button></nav>
+  </header>
+  <div id="lands"></div>
+  <div id="banner" role="status"></div>
+  <section id="dock">
+    <div id="info"></div>
+    <div id="hand" role="group" aria-label="Your order cards"></div>
+    <div id="bar"><div id="slots" aria-label="Orders this round"></div><button id="b-go" class="btn main">Ready</button></div>
+  </section>
+</div>
+<div id="fight" hidden>
+  <header id="ftop"></header>
+  <div id="tags" aria-hidden="true"></div><div id="calls"></div><div id="fkey"></div>
+  <div id="ret" hidden aria-hidden="true"></div>
+  <div id="fnote" role="status"></div>
+  <section id="fdock"><div id="powers" role="group" aria-label="Battle powers"></div><div id="squads" role="group" aria-label="Your squads"></div></section>
+</div>
+<div id="sheet" hidden></div>
+<script src="lib/three-0.160.0.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/war.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/skirmish.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
