@@ -86,11 +86,13 @@ function size() {
   const w = box.clientWidth, h = box.clientHeight, px = w * h > 1.7e6 ? 3 : 2, lw = Math.ceil(w / px), lh = Math.ceil(h / px);
   wide = w > 760 || w > h; ren.setPixelRatio(1); ren.setSize(lw, lh, false); canvas.style.width = lw * px + 'px'; canvas.style.height = lh * px + 'px'; rt.setSize(lw, lh); U.r.value.set(lw, lh);
   // How much of the view the island may fill, and where its middle sits.
-  const fitW = wide ? .56 * w : .96 * w, fitH = wide ? .66 * h : .44 * h, cx = wide ? .69 : .5, cy = wide ? .5 : .375, half = Math.tan(cam.fov * PI / 360);
+  // On a very wide screen it stays beside the text column (1360 wide in style.css), so the page as a whole is centred.
+  const col = wide ? Math.min(w, 1360) : w, at = x => .5 + (x - .5) * col / w;
+  const fitW = wide ? .56 * col : .96 * w, fitH = wide ? .66 * h : .44 * h, cx = at(wide ? .69 : .5), cy = wide ? .5 : .375, half = Math.tan(cam.fov * PI / 360);
   const perPx = Math.max(10.4 / fitW, 8.2 / fitH), dist = perPx * h / 2 / half, el = .36;
   cam.aspect = w / h; cam.near = NEAR; cam.position.set(0, Math.sin(el) * dist + .3, Math.cos(el) * dist); cam.lookAt(0, .3, 0);
   cam.setViewOffset(w, h, (.5 - cx) * w, (.5 - cy) * h, w, h); cam.updateProjectionMatrix();
-  U.hz.value = wide ? .56 : .6; U.calm.value = !wide ? .36 : h < 480 ? .34 : .62; U.sunp.value.set(lw * (wide ? h < 480 ? .485 : .43 : .13), lh * (U.hz.value + (wide ? .055 : .035)));
+  U.hz.value = wide ? .56 : .6; U.calm.value = !wide ? .36 : h < 480 ? .34 : .62; U.sunp.value.set(lw * at(wide ? h < 480 ? .485 : .43 : .13), lh * (U.hz.value + (wide ? .055 : .035)));
   wake();
 }
 
@@ -110,7 +112,7 @@ function draw(dt) {
   U.t.value = glintMat.uniforms.t.value = T; U.pan.value = ring;
   ren.setRenderTarget(rt); ren.render(scene, cam); ren.setRenderTarget(null); ren.render(flat, flatCam);
 }
-function loop(now) { raf = 0; if (still) return; const dt = Math.min(.05, (now - last) / 1000); last = now; draw(dt); const moving = drag || Math.abs(want - ring) > .002 || Math.abs(list[GG.at].v) > .01; if (seen && !document.hidden && (!GG.still.matches || moving)) raf = requestAnimationFrame(loop); }
+function loop(now) { raf = 0; if (still) return; const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); /* a frame's time can be just before wake()'s */ last = now; draw(dt); const moving = drag || Math.abs(want - ring) > .002 || Math.abs(list[GG.at].v) > .01; if (seen && !document.hidden && (!GG.still.matches || moving)) raf = requestAnimationFrame(loop); }
 function wake() { if (!raf && !still) { last = performance.now(); raf = requestAnimationFrame(loop); } }
 new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) wake(); }).observe(box);
 document.addEventListener('visibilitychange', wake); GG.still.addEventListener('change', wake);
@@ -128,6 +130,6 @@ new ResizeObserver(size).observe(box); size(); ring = want = GG.at;
 // For the tests: stop the clock and draw one chosen moment.
 GG.hold = (t, step = 0) => { still = true; T = t; ring = step ? ring : want; draw(step); };
 GG.release = () => { still = false; wake(); };
-GG.stats = () => ({ calls: ren.info.render.calls, list });
+GG.stats = () => ({ calls: ren.info.render.calls, list, cam });
 GG.ready = true;
 })();
