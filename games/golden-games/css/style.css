@@ -29,7 +29,7 @@ nav a:hover,nav button:hover{text-decoration:underline;text-underline-offset:5px
 #go{display:flex;gap:10px;margin-top:20px}
 #play,#go button,.out{--c:4px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,calc(100% - var(--c)) var(--c),100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,var(--c) calc(100% - var(--c)),0 calc(100% - var(--c)),0 var(--c),var(--c) var(--c))}
 #play,.out{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--gold);color:var(--ink);font-weight:700;font-size:18px;text-decoration:none;box-shadow:inset 0 -5px 0 #dd9540,inset 0 3px 0 #fff0b8;border:0}
-#play{flex:1;max-width:260px;font-family:inherit;cursor:pointer}
+#play{flex:1;white-space:nowrap;padding-inline:12px;max-width:260px;font-family:inherit;cursor:pointer}
 #play:hover,.out:hover{background:#ffe09a}#play:active,.out:active{box-shadow:inset 0 3px 0 #dd9540;padding-top:3px}
 #go button{width:52px;height:52px;background:#5c4a7a;border:0;cursor:pointer;box-shadow:inset 0 -5px 0 #43345f;color:#fff}
 #go button:hover{background:#735c94}
