@@ -6,7 +6,7 @@ Browser games, each on its own subdomain of `games.leegold.com`, with a landing 
 |-|-|-|
 | Ninth Salvo, a futuristic roguelike deck builder | [`games/ninth-salvo`](games/ninth-salvo) | https://ninth-salvo.games.leegold.com |
 | Tumbledown Gang, a falling-block puzzle with guns, set in the Wild West | [`games/tumbledown-gang`](games/tumbledown-gang) | https://tumbledown-gang.games.leegold.com |
-| Cinderwire, a turn-based war over a ruined city, with short real-time battles | [`games/cinderwire`](games/cinderwire) | https://cinderwire.games.leegold.com |
+| Cinderwire, a turn-based war over a ruined city, with short real-time battles, for one player or up to four with phones | [`games/cinderwire`](games/cinderwire) | https://cinderwire.games.leegold.com |
 
 The landing page is in [`games/golden-games`](games/golden-games). Its list of games and its news are in `js/games.js`.
 

@@ -7,8 +7,12 @@
     "directory": "./games",
     "binding": "ASSETS",
     "html_handling": "none",
-    "run_worker_first": ["/"]
+    "run_worker_first": ["/", "/live/*"]
   },
+  // Cinderwire's shared wars: one Room per four-letter code, in cinderwire-live.js. Never edit or remove a
+  // migration that has been deployed; add a new one after it.
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
   // Subdomains are attached by `npm run domains`, not listed here: the token GitHub deploys with
   // can update this Worker but not the domain name's settings.
   "workers_dev": false,

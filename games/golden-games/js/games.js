@@ -15,6 +15,7 @@ window.GG = {
   MIST: 0,
   // Newest first, one line per release. Dates are year-month-day.
   NEWS: [
+    { date: '2026-12-29', game: 'Cinderwire', line: 'Play together: put the war on a shared screen, and up to four friends join from their phones with a code.' },
     { date: '2026-12-29', game: 'Cinderwire', line: 'First release: one full war, played alone beside a computer ally, as the Resistance or the Robots.' },
     { date: '2026-12-29', game: 'Tumbledown Gang', line: 'First release: seven armed outlaws, nine mines and a badger in a balloon.' },
     { date: '2026-12-26', game: 'Make your own', line: 'New guide: make a browser game by describing it to Claude.' },

@@ -29,7 +29,7 @@ What a game needs to work here:
 - **Relative links:** `js/main.js`, not `/js/main.js`. A link starting with `/` works but uses up Worker requests.
 - **No `<base>` tag of its own.** The Worker adds one, and the first in the page wins.
 - **No SVG `url(#name)` references, or `#name` links added by JavaScript.** The added `<base>` makes them point at `/<name>/#name`. `#name` links written in the HTML are fine, because the Worker corrects them.
-- **No server code.** Games are static files. One that needs a server or a database needs a new design.
+- **No server code.** Games are static files. The one exception is Cinderwire, whose [shared wars](how-it-works.md#cinderwires-shared-wars) use a small live service.
 - **Nothing that only works inside claude.ai**, such as `window.claude`, unless the game copes without it. Ninth Salvo does.
 
 ## Change a game
@@ -48,6 +48,8 @@ git push
 ```
 
 If the site is badly broken, `npx wrangler rollback` returns to the previous version sooner. It rolls back every game. Then revert the commit as well, or the next push will bring the problem back.
+
+Neither way can go back past the release that added Cinderwire's shared wars (2026-12-29). Cloudflare won't roll back past it, and refuses a deploy that drops the `Room` class. To undo that release, bring back the old game files but keep `cinderwire-live.js`, its lines in `worker.js` and the settings in `wrangler.jsonc`.
 
 ## Remove a game
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Cinderwire</title>
-<meta name="description" content="Cinderwire is a strategy game played in the browser: a turn-based war over a ruined city at dusk, with short real-time battles. You command the Resistance or the Robots beside a computer ally, capture linked districts, play order cards and race to collect 20 lumen. Battles can run on automatic or be commanded squad by squad. A 3D war game in the spirit of classic territory board games and siege strategy games.">
+<meta name="description" content="Cinderwire is a strategy game played in the browser: a turn-based war over a ruined city at dusk, with short real-time battles. You command the Resistance or the Robots alone beside a computer ally, or with up to four friends using their phones, capture linked districts, play order cards and race to collect 20 lumen. Battles can run on automatic or be commanded squad by squad. A 3D war game in the spirit of classic territory board games and siege strategy games.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Big+Shoulders+Display:wght@700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
@@ -19,6 +19,7 @@
   </header>
   <div id="lands"></div>
   <div id="banner" role="status"></div>
+  <section id="hbar" hidden></section>
   <section id="dock">
     <div id="info"></div>
     <div id="hand" role="group" aria-label="Your order cards"></div>
@@ -43,6 +44,8 @@
 <script src="js/audio.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/skirmish.js"></script>
+<script src="js/net.js"></script>
 <script src="js/main.js"></script>
+<script src="js/party.js"></script>
 </body>
 </html>

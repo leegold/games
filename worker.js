@@ -5,6 +5,11 @@
 // Cloudflare serves the scripts, styles and images directly, without a Worker request. Worker
 // requests are capped per day across the whole Cloudflare account.
 
+import { live } from "./cinderwire-live.js";
+
+// Cinderwire's live rooms, a Durable Object. Cloudflare needs the class exported from here.
+export { Room } from "./cinderwire-live.js";
+
 const HOME = "golden-games"; // also in scripts/games.mjs
 const NAME = /^([a-z0-9-]+)\.(?:games\.leegold\.com|localhost)$/;
 
@@ -12,6 +17,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const name = url.hostname.match(NAME)?.[1] ?? HOME;
+
+    const room = name === "cinderwire" && live(request, env);
+    if (room) return room;
 
     const path = `/${name}${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`;
     const response = await env.ASSETS.fetch(new Request(new URL(path + url.search, url), request));

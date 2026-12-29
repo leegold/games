@@ -3,14 +3,14 @@
 'use strict';
 const CW = G.CW, D = CW.data, W = CW.war, A = CW.ai = {};
 A.plan = (s, seat) => {
-  const me = s.seats[seat], team = W.teamOf(seat), foeTeam = 1 - team, hard = team !== W.teamOf(s.you) ? s.diff : 1, wob = [.35, .16, .06][hard], R = () => 1 + (W.rnd(s) - .5) * 2 * wob;
+  const me = s.seats[seat], team = W.teamOf(seat), foeTeam = 1 - team, hard = W.rival(s, team) ? s.diff : 1, ping = W.pinged(s, seat), wob = [.35, .16, .06][hard], R = () => 1 + (W.rnd(s) - .5) * 2 * wob;
   const foesAt = l => W.at(s, l, q => W.teamOf(q.seat) === foeTeam), ours = l => W.teamOf(s.lands[l].owner) === team, isWell = l => D.LANDS[l].kind === 'lumen';
   const guard = l => { const f = s.lands[l], g = W.at(s, l, q => W.teamOf(q.seat) !== team).map(q => q); if (f.ups.includes('turret') && f.owner >= 0) g.push({ job: 'turret', hp: 1 }, { job: 'turret', hp: 1 }); return g; };
   const threat = l => Math.max(0, ...D.LANDS[l].near.map(n => W.might(foesAt(n))));
   const race = s.lumen[foeTeam] - s.lumen[team], late = Math.max(...s.lumen) > D.GOAL * .6;
   // 1. attacks: the best land for the squads that can reach it
   const free = new Set(W.mine(s, seat).map(q => q.id)), sq = id => W.squad(s, id), moves = {};
-  const value = l => { const o = s.lands[l].owner, base = isWell(l) ? 6 + (late ? 3 : 0) + (race > 3 ? 1.5 : 0) : D.HOMES.includes(l) ? 3 : 2; return base + (o >= 0 ? 1.2 : 0) + (s.ping === l && seat === W.mate(s.you) ? 9 : 0); };
+  const value = l => { const o = s.lands[l].owner, base = isWell(l) ? 6 + (late ? 3 : 0) + (race > 3 ? 1.5 : 0) : D.HOMES.includes(l) ? 3 : 2; return base + (o >= 0 ? 1.2 : 0) + (ping === l ? 9 : 0); };
   const mate = s.seats[W.mate(seat)], mateGoing = l => mate.orders ? mate.orders.moves.filter(m => m.to === l).map(m => sq(m.squad)).filter(Boolean) : [];
   const goals = s.lands.filter(l => !ours(l.id)).map(l => ({ l: l.id, v: value(l.id) * R() })).sort((a, b) => b.v - a.v);
   const hold = q => { // keep one squad behind on a well or home that could be hit
@@ -25,7 +25,7 @@ A.plan = (s, seat) => {
   }
   // 2. defend wells, then bring idle squads forward
   const dist = {}; const q0 = s.lands.filter(l => !ours(l.id)).map(l => l.id); q0.forEach(l => { dist[l] = 0; }); for (let i = 0; i < q0.length; i++) for (const n of D.LANDS[q0[i]].near) if (dist[n] === undefined) { dist[n] = dist[q0[i]] + 1; q0.push(n); }
-  if (s.ping !== null && s.ping !== undefined && seat === W.mate(s.you) && ours(s.ping)) for (const id of [...free]) if (W.reach(s, seat, sq(id)).includes(s.ping) && W.planned(s, seat, s.ping) < 3) { if (W.move(s, seat, [id], s.ping).length) free.delete(id); }
+  if (ping !== null && ping !== undefined && ours(ping)) for (const id of [...free]) if (W.reach(s, seat, sq(id)).includes(ping) && W.planned(s, seat, ping) < 3) { if (W.move(s, seat, [id], ping).length) free.delete(id); }
   for (const id of [...free]) { const q = sq(id); if (hold(q)) continue; const opts = W.reach(s, seat, q).filter(ours).map(l => ({ l, v: (threat(l) > .5 ? 1.5 : 0) + (isWell(l) ? 1.4 : 0) - dist[l] - W.planned(s, seat, l) * .5 })), here = (threat(q.land) > .5 ? 1.5 : 0) + (isWell(q.land) ? 1.4 : 0) - (dist[q.land] || 0) - (W.planned(s, seat, q.land) - 1) * .5; opts.sort((a, b) => b.v - a.v); if (opts[0] && opts[0].v > here + .4) { moves[id] = opts[0].l; W.move(s, seat, [id], opts[0].l); } }
   // 3. orders: what helps most for the scrap and power in hand
   for (let k = 0; k < D.PLAYS; k++) {
