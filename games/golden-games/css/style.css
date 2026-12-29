@@ -58,5 +58,5 @@ footer{background:var(--deep);color:var(--mauve);font-size:15px;padding-bottom:3
  #about .wrap,#make .wrap{grid-template-columns:minmax(0,1fr)}
  #board{padding:14px;gap:14px}
 }
-@media(max-height:480px) and (orientation:landscape){#sky{min-height:380px;height:100svh}#card{inset-block-end:14px}#card>*{max-width:340px}#info h2{font-size:36px;margin-bottom:4px}#info p{font-size:15px;line-height:1.35}#info dl{margin-top:6px}#info dd,#info dt{line-height:1.2}#go{margin-top:10px}}
+@media(max-height:480px) and (orientation:landscape){#sky{min-height:380px;height:100svh}#card{inset-block-end:14px}#card>*{max-width:340px}#info h2{font-size:36px;margin-bottom:4px}#info p{font-size:15px;line-height:1.35}#info dl{margin-top:6px}#info dl div:nth-child(3){display:none}#info dd,#info dt{line-height:1.2}#go{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

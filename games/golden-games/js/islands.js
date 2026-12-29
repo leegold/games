@@ -209,6 +209,89 @@ GG.ISLANDS = {
     const glints = [[0, 1.5, -1.05], [-.3, .7, -.8], [.4, .8, -.9], [-4, .25, -.4], [-4.1, .25, .9], [-3.4, .25, 2.4], [-1.5, .25, 3.5], [.6, .25, 3.8], [2.4, .25, 3.1], [-2.6, .25, -2.8], [-1, .25, -3.8], [1.3, .25, -3.6], [3.7, .25, .2]];
     tick(0); return { group: g, tick, glints };
   },
+
+  /* ---------- Roar Deal: a card game on a tree stump, until somebody plays the Rex ---------- */
+  'roar-deal'() {
+    const g = new THREE.Group(), LOOP = 16, S = .075, COL = ['#ff5f33', '#12b5ae', '#a55ce6', '#ffc62a'], REX = 4, PAPER = '#fffaf0', BACK = '#52338a';
+    const pick = (a, i, j) => a[Math.floor(rnd(i, j) * a.length)];
+    g.add(land(4.7, (i, j, d) => d < .5 ? pick(['#f3d892', '#ecca80'], i, j) : d < .58 ? '#c8cc6c' : d > .92 ? '#3f9152' : pick(['#7cc257', '#6db550', '#8ccb62'], i >> 1, j >> 1), ['#a8764c', '#8a5d44', '#66453f'], 3.3));
+    const put = (v, x, y, z, r = 0, s = S, into = g) => { const o = v.mesh(s); o.position.set(x, y, z); o.rotation.y = r; into.add(o); return o; };
+    /* the clearing */
+    const stump = new Vox(); stump.ball(0, 0, 0, 16, 1, 16, '#7a4d33'); for (let y = 0; y < 9; y++) stump.ball(0, y, 0, 14.4, .9, 14.4, (x, _, z) => y === 8 ? (Math.hypot(x, z) > 12.8 ? '#8f5d3c' : Math.floor(Math.hypot(x, z) / 2.2) % 2 ? '#f0c98a' : '#e0b172') : (Math.floor(Math.atan2(z, x) * 7) & 1) ? '#8f5d3c' : '#7a4d33'); put(stump, 0, 0, 0);
+    const TOP = 9 * S, palm = (x, z, h, r) => { const v = new Vox(); for (let y = 0; y < h; y++) v.box(Math.round(y * y / h * .22) - 1, y, -1, 3, 1, 3, y % 4 ? '#a8744c' : '#865639'); const tx = Math.round(h * .22), leaf = ['#49a857', '#2f8a4c']; for (let k = 0; k < 7; k++) { const a = k / 7 * 6.283 + r; for (let q = 0; q < 15; q++) v.box(Math.round(tx + Math.cos(a) * q) - 1, Math.round(h + 2 + q * .55 - q * q * .075), Math.round(Math.sin(a) * q) - 1, q > 12 ? 1 : 3, 1, q > 12 ? 1 : 3, leaf[q >> 1 & 1]); } put(v, x, 0, z, 0, .085); };
+    palm(-2.2, -3.35, 34, .3); palm(-3.35, -2.35, 24, .8);
+    const fern = (x, z, c, s = .08) => { const v = new Vox(); for (let k = 0; k < 6; k++) { const a = k * 1.047 + x; for (let q = 0; q < 8; q++) v.box(Math.round(Math.cos(a) * q), Math.round(q * 1.1 - q * q * .1), Math.round(Math.sin(a) * q), 2, 1, 2, c[q >> 1 & 1]); } put(v, x, 0, z, 0, s); };
+    const G1 = ['#2fa88a', '#1f8570'], G2 = ['#ff7a9e', '#d94a7c'], G3 = ['#5fbb52', '#3e9447']; fern(.4, -3.7, G1); fern(3.95, .5, G3, .06); fern(-4, -.9, G2, .06); fern(2.6, 2.95, G1, .06); fern(-2.9, 2.75, G3, .06); fern(-1.2, -3.6, G2, .06);
+    put(new Vox().ball(0, 0, 0, 7, 6, 5, (x, y) => y > 3 ? '#b5b8ac' : '#92958c'), 1.7, 0, -3.45, .5, .07); put(new Vox().ball(0, 0, 0, 5, 4, 4, (x, y) => y > 2 ? '#b5b8ac' : '#92958c'), -3.6, 0, 1.75, .2, .07);
+
+    /* cards: a cream edge round a colour, with an egg or the Rex on the front. The Rex card glows, so it reads against the sun */
+    const HEADART = ['..rrrrr..', '.rryrrrrr', '.rrrrrrrr', 'rrrwrwrw.', 'rrr......', 'rrrrrrrr.', '.rrr.....'], card = (c, s) => { const v = new Vox(); v.box(-7, 0, 0, 15, 21, 1, (i, j) => (i === 0 || i === 14) && (j === 0 || j === 20) ? PAPER : i === 0 || i === 14 || j === 0 || j === 20 ? PAPER : c === REX ? (i > 10 && j < 6 ? COL[0] : i < 4 && j < 6 ? COL[1] : i > 10 && j > 14 ? COL[2] : i < 4 && j > 14 ? COL[3] : '#3a2458') : COL[c]); if (c === REX) for (const [k, q] of v.m) v.m.set(k, '!' + q); v.box(-7, 0, -1, 15, 21, 1, (i, j) => i === 0 || i === 14 || j === 0 || j === 20 ? PAPER : (i + j) % 5 ? BACK : '#6a48a8');
+      if (c === REX) HEADART.forEach((r, j) => [...r].forEach((q, i) => q !== '.' && v.box(i - 4, 14 - j, 1, 1, 1, 1, { r: '!#ff6a3c', y: '!#fff04d', w: '!#ffffff' }[q]))); else v.ball(0, 10, 1, 4, 6, .5, '#fff4dc'); const m = new THREE.Group(), q = v.mesh(s); q.position.y = -10.5 * s; m.add(q); g.add(m); return m; };
+    const flying = [0, 1, 2, 3, REX].map(c => card(c, .034)), tops = [0, 1, 2, 3, REX].map(c => { const m = card(c, .034); m.rotation.set(-Math.PI / 2, 0, .15); m.position.set(.42, TOP + .1, .05); return m; }), dealt = [0, 1, 2, 3].map(() => card(0, .03));
+    put(new Vox().box(-7, 0, -10, 15, 6, 21, (i, j, k) => j < 5 ? (j & 1 ? '#e6d6bd' : PAPER) : i === 0 || i === 14 || k === 0 || k === 20 ? PAPER : (i + k) % 5 ? BACK : '#6a48a8'), -.42, TOP, 0, -.1, .034);
+
+    /* four players. Each sits facing the stump: Pip in front, then Moss, Bramble and Tuck, in the order they play */
+    const animal = (fur, belly, hat) => { const v = new Vox(); v.box(-6, 0, -6, 13, 2, 12, '#7a4d33').ball(0, 8, 0, 6.4, 7, 5.6, (x, y, z) => z > 3 && y < 11 && Math.abs(x) < 4 ? belly : fur).ball(0, 14, 1, 5.6, 4.6, 5, fur); for (const s of [-1, 1]) { v.box(s * 5 - 1, 16, 0, 3, 4, 2, fur).box(s * 5, 17, 2, 1, 2, 1, '#f7a9a0').box(s * 3 - 1, 13, 5, 3, 4, 2, '#ffffff').box(s * 3 - (s > 0 ? 1 : 0), 13, 7, 2, 3, 1, '#1c1220').box(s * 6 - 1, 8, 3, 3, 3, 5, fur); } v.box(-1, 11, 6, 2, 1, 2, '#3a2024').box(-1, 5, -10, 3, 3, 5, fur); hat(v); const o = new THREE.Group(), fan = new Vox(); o.add(v.mesh(.068)); for (let k = -2; k <= 2; k++) fan.box(k * 3 - 2, 9 - Math.abs(k), 9 + (k & 1), 5, 7, 1, (i, j) => i === 0 || i === 4 || j === 0 || j === 6 ? PAPER : BACK); o.fan = fan.mesh(.068); o.add(o.fan); g.add(o); return o; };
+    const SEAT = [[.15, 2.05], [-1.95, .15], [-.1, -2], [1.95, .15]], who = [
+      animal('#ee9a4e', '#ffe9c4', v => v.ball(0, 19, 0, 5.5, 3.5, 5.2, '#fffdf2')),
+      animal('#7fa2d6', '#eef4fb', v => { v.ball(0, 19, 0, 7.6, 4, 7.2, (x, y, z) => y < 19 ? '#fff3dc' : (x + 9) % 5 < 2 && (z + 9) % 5 < 2 ? '#fffdf4' : '#ec3f3f'); }),
+      animal('#9c6242', '#f0c998', v => { v.box(3, 18, 2, 6, 6, 1, (i, j) => i > 1 && i < 4 && j > 1 && j < 4 ? '#ffd23d' : '#ff7fae'); }),
+      animal('#f1ddb4', '#fffaf0', v => { v.ball(0, 19, 0, 6.6, 3, 6.2, (x, y) => (x + y) & 1 ? '#a8743c' : '#8a5a2c').box(0, 21, 0, 1, 3, 1, '#6d4420'); }),
+    ]; who.forEach((o, i) => { o.home = SEAT[i]; o.turn = Math.atan2(-SEAT[i][0], -SEAT[i][1]); });
+
+    /* the Rex: loose parts that turn about their joints. Forward is +x */
+    const RED = '#ea5a35', DARK = '#7a2333', SAND = '#ffd9a0', rex = new THREE.Group(), trunk = new THREE.Group(); g.add(rex); rex.add(trunk);
+    const joint = (v, x, y, z, into) => { const o = new THREE.Group(), m = v.mesh(S); m.position.set(-x * S, -y * S, -z * S); o.add(m); o.position.set(x * S, y * S, z * S); into.add(o); return o; };
+    const hide = low => (x, y) => y < low + x * .25 ? SAND : (x + 60) % 6 < 2 && y > low + 6 + x * .3 ? DARK : RED;
+    const chest = new Vox().ball(0, 17, 0, 10, 7, 5.6, hide(13)).ball(8, 22, 0, 5.5, 7, 4.4, hide(17)); for (const s of [-1, 1]) chest.box(9, 15, s * 5 - 1, 5, 2, 2, RED).box(13, 13, s * 5 - 1, 2, 2, 2, SAND); joint(chest, 0, 15, 0, trunk);
+    const rear = new Vox(); for (let k = 0; k < 22; k++) { const r = 5.4 * (1 - k / 23); rear.ball(-7 - k, 17 + k * k * .012, 0, 1.2, r, r * .85, hide(15)); } const tail = joint(rear, -7, 17, 0, trunk);
+    const top = new Vox().ball(11, 29, 0, 5.4, 5, 4.6, RED).box(11, 26, -4, 13, 5, 9, RED).box(11, 31, -3, 13, 1, 7, RED).box(24, 26, -3, 2, 5, 7, RED).box(9, 34, -4, 6, 1, 2, DARK).box(9, 34, 3, 6, 1, 2, DARK).box(25, 30, -3, 1, 1, 2, DARK).box(25, 30, 2, 1, 1, 2, DARK); for (const s of [-1, 1]) { top.box(12, 30, s * 5 - (s < 0 ? 0 : 1), 4, 4, 1, '#fff04d').box(14, 30, s * 5 + (s < 0 ? -1 : 0), 2, 3, 1, '#1a1016').box(11, 33, s * 5 + (s < 0 ? -1 : 0), 5, 1, 1, DARK); for (let x = 14; x < 25; x += 3) top.box(x, 24, s * 4, 1, 2, 1, '#ffffff'); } for (let z = -3; z < 5; z += 2) top.box(25, 24, z, 1, 2, 1, '#ffffff'); const head = joint(top, 10, 26, 0, trunk);
+    const chin = new Vox().box(9, 21, -4, 14, 3, 9, (i, j, k) => j === 2 ? '#d8455c' : j ? RED : SAND); for (const s of [-1, 1]) for (let x = 13; x < 23; x += 3) chin.box(x, 24, s * 3, 1, 1, 1, '#ffffff'); const jaw = new THREE.Group(); { const m = chin.mesh(S); m.position.set(-10 * S, -25 * S, 0); jaw.add(m); jaw.position.set(0, -S, 0); head.add(jaw); }
+    const legs = [-1, 1].map(s => joint(new Vox().ball(0, 13, s * 5, 5, 6, 3, RED).box(-3, 3, s * 5 - 1, 4, 7, 3, RED).box(-3, 0, s * 5 - 2, 8, 3, 5, (i) => i > 6 ? PAPER : RED), 0, 15, s * 5, rex));
+
+    const dust = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(), 90); dust.frustumCulled = false; dust.setColorAt(0, C.set('#fff')); g.add(dust);
+    const speck = (x, y, z, s, c) => { if (dust.count >= 90) return; dust.setMatrixAt(dust.count, M4.makeScale(s, s, s).setPosition(x, y, z)); dust.setColorAt(dust.count++, C.set(c)); };
+    const puff = (x, y, z, age, n, seed, cols) => { if (age < 0 || age > .6) return; for (let k = 0; k < n; k++) { const a = k / n * 6.283 + seed, v = 1 + rnd(k, seed) * 1.6; speck(x + Math.cos(a) * v * age, y + (1.4 + rnd(seed, k)) * age - 2.4 * age * age, z + Math.sin(a) * v * age, .2 * (1 - age / .6), cols[k % cols.length]); } };
+    /* turns: [time, player, card]. Moss is chomped, so misses a turn */
+    const TURNS = [[.3, 2, 1], [1.4, 3, 1], [2.5, 0, REX], [12.3, 2, 0], [13.4, 3, 3], [14.5, 0, 3], [15.2, 1, 1]], span = (u, a, b) => ease((u - a) / (b - a)), P = new THREE.Vector3();
+    const bump = (u, a, b) => u > a && u < b ? Math.sin((u - a) / (b - a) * Math.PI) : 0;
+    const tick = t => {
+      const u = t % LOOP; dust.count = 0; flying.forEach(m => { m.visible = false; }); dealt.forEach(m => { m.visible = false; });
+      let last = TURNS[TURNS.length - 1][2]; const act = [0, 0, 0, 0];
+      for (const [at, p, c] of TURNS) {
+        const land = at + (c === REX ? 2 : .55); act[p] += bump(u, at - .2, at + .35); if (u >= land) last = c; if (u < at || u >= land) continue;
+        const m = flying[c], [x, z] = SEAT[p], k = (u - at) / (land - at); m.visible = true;
+        if (c !== REX) { const e = ease(k); m.scale.setScalar(1); m.position.set(x * .7 + (.42 - x * .7) * e, .8 + (TOP - .7) * e + Math.sin(k * Math.PI) * 1.1, z * .7 + (.05 - z * .7) * e); m.rotation.set(-Math.PI / 2 * e, 0, k * 6.4); }
+        else { const up = span(k, 0, .25), down = span(k, .8, 1), big = up - down; m.scale.setScalar(1 + big * 1.7); m.position.set(x * .7 * (1 - up) + .42 * down, .8 + (TOP - .7) * down + big * 2.1, z * .7 * (1 - up) + big * .4 + .05 * down); m.rotation.set(-Math.PI / 2 * down - .12 * big, up * 6.283, .15 * down); }
+      }
+      tops.forEach((m, c) => { m.visible = c === last; }); puff(.4, TOP, .1, u - 4.5, 12, 3, ['#fff6e2', '#ffc62a', '#ff5f33']);
+
+      // where the Rex is on its lap of the table, and what each part is doing
+      const lap = span(u, 5.1, 7.3) * 3.85 + span(u, 9.9, 11.7) * 2.433, phi = -.72 + lap, run = Math.max(bump(u, 5, 7.4), bump(u, 9.8, 11.8)) > .12 ? 1 : 0, stop = span(u, 7, 7.4) - span(u, 9.6, 10), nap = 1 - span(u, 3.9, 4.4) + span(u, 11.9, 12.8), roar = bump(u, 4.35, 5.05) ? Math.min(1, bump(u, 4.35, 5.05) * 2) : 0, w = u * 13;
+      const lunge = bump(u, 7.35, 7.85), held = u > 7.62 && u < 9.1, shake = held ? span(u, 7.8, 8) * (1 - span(u, 8.8, 9.05)) : 0, spit = bump(u, 8.95, 9.35), R = 1 + stop * .02;
+      rex.position.set(Math.cos(phi) * 3.12 * R, Math.abs(Math.sin(w)) * .1 * run, Math.sin(phi) * 2.85 * R); rex.rotation.y = -phi - Math.PI / 2 * (1 + stop + nap * .22);
+      trunk.position.y = -nap * .52 + Math.sin(t * 1.6) * .02; trunk.position.x = lunge * .3; trunk.rotation.z = -nap * .1 + roar * .2 - run * .1 - lunge * .42 + (span(u, 7.62, 7.95) - span(u, 9, 9.5)) * .16 - spit * .2; trunk.rotation.y = Math.sin(u * 19) * .16 * shake;
+      head.rotation.set(0, Math.sin(u * 19) * .3 * shake, -nap * .42 + roar * .25 + shake * .15); jaw.rotation.z = -Math.max(roar * .75 + Math.sin(u * 50) * .05 * roar, u > 7.1 && u < 7.62 ? .7 : 0, held ? .3 : 0, spit * .8, run * .15); tail.rotation.y = Math.sin(t * 1.7) * .16 + Math.sin(w * .5) * .18 * run;
+      legs.forEach((l, i) => { l.rotation.z = run * Math.sin(w + i * Math.PI) * .65; l.scale.y = 1 - nap * .5; l.position.y = 15 * S * (1 - nap * .5); });
+      if (run) for (let k = 0; k < 4; k++) { const age = (u * 6 + k / 4) % 1; speck(rex.position.x + (rnd(k, 3) - .5) * .8, .1 + age * .4, rex.position.z + (rnd(k, 5) - .5) * .7, .2 * (1 - age), '#f3e3b8'); }
+      if (roar) for (let k = 0; k < 9; k++) { const age = (u * 2.6 + k / 9) % 1, a = rex.rotation.y + (rnd(k, 8) - .5) * .9; speck(rex.position.x + Math.cos(a) * (2 + age * 1.6), 2.3 + (rnd(k, 2) - .5) * 1.4 * age, rex.position.z - Math.sin(a) * (2 + age * 1.6), .13 * (1 - age * .6), '#fff6e2'); }
+
+      const fear = span(u, 4.3, 4.6) * (1 - span(u, 9.6, 10.4)); rex.updateWorldMatrix(true, true);
+      who.forEach((o, i) => {
+        const [x, z] = o.home; o.position.set(x, act[i] * .28 + Math.abs(Math.sin(u * 11 + i * 1.4)) * .1 * fear, z); o.rotation.set(0, o.turn + Math.sin(t * .8 + i * 2) * .1, 0); o.scale.setScalar(1); o.fan.visible = true;
+        if (i !== 1) return;
+        if (u > 7.6 && u < 9.6) { P.set(15 * S, -5 * S, 0); head.localToWorld(P); g.worldToLocal(P); P.y -= 1.2; }
+        if (held) { o.position.lerp(P, span(u, 7.62, 7.85)); o.rotation.set(0, o.turn - 1 * span(u, 7.62, 7.9), Math.sin(u * 19 - .8) * .45 * shake); o.fan.visible = false; }
+        else if (u >= 9.1 && u < 9.6) { const k = (u - 9.1) / .5; o.position.set(x, 0, z).lerp(P, 1 - k); o.position.y += Math.sin(k * Math.PI) * .5 + .65 * (1 - Math.cos(k * 6.283)); o.position.x += .65 * Math.sin(k * 6.283); o.rotation.set(0, o.turn - 1 + k, k * 6.283); o.fan.visible = false; }
+        else if (u >= 9.6 && u < 10) { const k = Math.sin((u - 9.6) * 24) * .25 * (1 - (u - 9.6) / .4); o.scale.set(1 + k, 1 - k, 1 + k); }
+      });
+      puff(-1.7, .9, .2, u - 7.62, 12, 5, ['#ffffff', '#ffc62a', '#fff6e2']); puff(-1.95, .1, .15, u - 9.6, 10, 8, ['#f3e3b8', '#ffffff']);
+      dealt.forEach((m, i) => { const k = (u - 10 - i * .22) / .5; if (k < 0 || k > 1) return; const e = ease(k); m.visible = true; m.position.set(-.42 - 1.1 * e, TOP + .3 + Math.sin(k * Math.PI) * 1 + .1 * e, .12 * e); m.rotation.set(Math.PI / 2 * (1 - e), Math.PI / 2 * e, k * 6.28); });
+      dust.instanceMatrix.needsUpdate = true; dust.instanceColor.needsUpdate = true;
+    };
+    const glints = [[-1.9, 3.4, -3.3], [-2.6, 3.1, -3.2], [-3, 2.5, -2.3], [-.9, .8, .5], [.9, .8, -.5], [-.4, 1, .1], [-4.1, .1, .3], [-3.5, .5, 1.8], [-1.9, .1, 3.2], [.2, .1, 3.7], [1.9, .1, 3.3], [3.7, .1, 1.5], [1.7, .5, -3.4]];
+    tick(0); return { group: g, tick, glints };
+  },
 };
 
 /* ---------- islands with no game yet: only a shape ---------- */

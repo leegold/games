@@ -66,7 +66,7 @@ Treat it as adding the new name and removing the old one. Players lose their sav
 It is a page like any game, in `games/golden-games/`. Try it at `http://localhost:8787`, then commit and push.
 
 - **Add news:** put a line at the top of `NEWS` in `js/games.js`, dated the day of the release.
-- **Add a game:** add it to `GAMES` in `js/games.js` and give it an island in `js/islands.js`. `MIST` there is how many misty islands stand in for games to come. It is 0 now, so there is nothing to lower.
+- **Add a game:** add it to `GAMES` in `js/games.js`, with `Players` as its first fact (such as `Single player` or `1 to 4`), and give it an island in `js/islands.js`. `MIST` there is how many misty islands stand in for games to come. It is 0 now, so there is nothing to lower.
 - **Ninth Salvo's models:** `js/ninth-salvo-models.js` is a copy of that game's `voxels.js`. Copy it again if those models change.
 - **The guide:** `guide/index.html`, at https://games.leegold.com/guide/. It is based on William Foster's guide, retold with permission, so keep the credit and links to William's sites. Links between the two pages start with `/`, because the Worker's `<base>` tag would misdirect a relative one; `data-file` is only for the claude.ai preview.
 
