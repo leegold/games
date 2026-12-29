@@ -63,6 +63,13 @@ Phones and a shared screen need something to pass messages between them, so Cind
 - **Accepted cost:** `wrangler rollback` can't go back past the release that added it, and undoing that release takes care. The [runbook](runbook.md#undo-a-bad-release) says how.
 - **Think again if:** shared wars use up the free allowance.
 
+## Share pictures are files
+
+The games draw everything in code, but the apps that show link previews don't run a page, so each page has a real picture for them, taken from its own 3D scene. Decided on 2026-12-29.
+
+- **Instead of:** drawing pictures on request in the Worker, which would use up its daily requests.
+- **Accepted cost:** a picture doesn't change when its game does. It has to be made again.
+
 # History
 
 - Until 2026-12-26, `games.leegold.com` redirected to `https://leegold.com/`.

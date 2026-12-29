@@ -21,8 +21,9 @@ npm may warn that it skipped install scripts for `esbuild` and `workerd`. Everyt
 3. Check the points below.
 4. Run `npm run dev` and play it at `http://<name>.localhost:8787`.
 5. Put it live: `npm run domains`.
-6. Add it to the table in `README.md` and to the [landing page](#change-the-landing-page), then commit and push.
-7. Open `https://<name>.games.leegold.com`. A new certificate can take a few minutes.
+6. Give it its [icon and share preview](#icons-and-share-previews).
+7. Add it to the table in `README.md` and to the [landing page](#change-the-landing-page), then commit and push.
+8. Open `https://<name>.games.leegold.com`. A new certificate can take a few minutes.
 
 What a game needs to work here:
 
@@ -37,6 +38,23 @@ What a game needs to work here:
 Edit `games/<name>/`, test with `npm run dev`, then commit and push. Follow the deploy in the repo's **Actions** tab.
 
 If you change what a game saves, make sure it still loads old saves. Ninth Salvo does this with `NS.migrate`.
+
+## Icons and share previews
+
+Every page has a tab icon, a home-screen icon and a picture with a title and description for when its link is shared. Each game's folder holds:
+
+| File | Size | Used for |
+|-|-|-|
+| `favicon.ico` | 16, 32 and 48 px | Browser tabs |
+| `icon.png` | 192 px | Browsers and search results that want a larger icon |
+| `apple-touch-icon.png` | 180 px, square corners | Phone home screens |
+| `share.jpg` | 1200 by 630 px, under 300 KB | The preview in messages and social posts. The guide has its own, in `guide/` |
+
+The tags are in each page's `<head>`, between `icons and share preview` and `end of share preview`. For a new game, copy that block from another game and change every address, the title, the description, the colour and the picture's `alt` text.
+
+- The picture's address must be complete, because the apps that show previews don't work out relative links. It includes the folder, as in `https://ninth-salvo.games.leegold.com/ninth-salvo/share.jpg`, so that it doesn't cost a Worker request.
+- Apps keep old previews for days. After changing a picture, add `?v=2` to its address in the tag, then `?v=3` next time.
+- The pictures are made from the games' own 3D scenes. The games themselves still use no image files.
 
 ## Undo a bad release
 

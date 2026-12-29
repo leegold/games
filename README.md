@@ -27,7 +27,8 @@ A game is a folder of static files with an `index.html`. The folder's name becom
 1. `npm run new-game <name> [folder]` creates `games/<name>/`, copying the game from a folder if you give one.
 2. Try it with `npm run dev`.
 3. `npm run domains` deploys it and creates its subdomain and certificate. It needs a Cloudflare login on this computer (`npx wrangler login`).
-4. Add it to the table above and to the [landing page](docs/runbook.md#change-the-landing-page), then commit and push.
+4. Give it its [icon and share preview](docs/runbook.md#icons-and-share-previews).
+5. Add it to the table above and to the [landing page](docs/runbook.md#change-the-landing-page), then commit and push.
 
 Later changes need only a push. Bringing in a Claude artifact, and what makes a game work here, are in the [runbook](docs/runbook.md#add-a-game).
 

@@ -24,7 +24,8 @@ Step 3 is there because of a limit. Cloudflare's free plan allows [100,000 Worke
 These also cost a Worker request:
 
 - a link that starts with `/`, such as `/js/main.js`, which still works
-- any missing file, including the `favicon.ico` a browser may ask for
+- any missing file
+- `/favicon.ico` asked for without its folder, as some apps do. Browsers use the page's own icon link, which is free
 
 The landing page works the same way: opening it costs about one Worker request.
 
@@ -72,7 +73,7 @@ The repo and its Actions logs are public. GitHub hides secret values in the logs
 
 | Path | Purpose |
 |-|-|
-| `games/<name>/` | One game: its whole site |
+| `games/<name>/` | One game: its whole site, with its [icons and share picture](runbook.md#icons-and-share-previews) |
 | `games/golden-games/` | The landing page |
 | `cinderwire-live.js` | The live rooms for shared games of Cinderwire and Roar Deal |
 | `worker.js` | Matches an address to a game or the landing page |
