@@ -63,7 +63,7 @@ vec3 sky(vec2 f){
   vec3 col=g<.14?mix(vec3(.95,.66,.5),vec3(.66,.42,.55),max(g,0.)/.14):g<.5?mix(vec3(.66,.42,.55),vec3(.33,.26,.42),(g-.14)/.36):mix(vec3(.33,.26,.42),bg,min(1.,(g-.5)/.4));
   float wide=.022+dn*.16,path=exp(-pow(v.x/wide,2.))*(1.-smoothstep(calm*.35,calm,dn));
   float len=2.+floor(dn*7.);vec2 ce=vec2(floor((f.x+h(vec2(f.y,3.))*len)/len),f.y);float s=h(ce),tw=sin(t*(1.+s*2.)+s*60.);
-  if(path*(.8-dn*.7)>s*1.02&&tw>.25-path*.5&&mod(f.y,2.)<1.)col=tw>.8?vec3(1.,.95,.74):vec3(1.,.77,.4);
+  if(path>.07&&path*(.8-dn*.7)>s*1.02&&tw>.25-path*.5&&mod(f.y,2.)<1.)col=tw>.8?vec3(1.,.95,.74):vec3(1.,.77,.4);
   else if(s>.9985&&sin(t*1.3+h(ce+17.)*60.)>.95&&dn>.05&&dn<calm*.3)col=vec3(1.,.82,.5);
   return col;}
 float dep(vec2 f){float z=texture2D(d,f/r).x;return z>=1.?999.:${(NEAR * FAR).toFixed(1)}/(${FAR.toFixed(1)}-z*${(FAR - NEAR).toFixed(1)});}
@@ -104,7 +104,7 @@ function draw(dt) {
     if (drag !== o) { o.spin += o.v * dt; o.v *= Math.exp(-dt * 2.2); }
     o.group.rotation.y = o.spin + Math.sin(T * .16 + i) * .16 - Math.sin(a) * .25;
     for (const m of o.mats) m.opacity = o.game ? Math.min(1, .5 + front * .7) : .24 + front * front * .26;
-    if (o.game && front > .5 || i === 0 && T < .1) o.tick(T); // islands at the back rest
+    if (o.game && front > .5 || T < .1) o.tick(T); // islands at the back rest
   });
   const p = list[(Math.round(ring) % N + N) % N].hold.position; sun.target.position.copy(p); sun.position.set(p.x - 12, p.y + 8.5, p.z - 1.5);
   U.t.value = glintMat.uniforms.t.value = T; U.pan.value = ring;

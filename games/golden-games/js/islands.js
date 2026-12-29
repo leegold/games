@@ -139,6 +139,76 @@ GG.ISLANDS = {
     const glints = [[-1.8, 4.6, -.3], [.2, 4.6, -.3], [1.8, 4.6, -.3], [2.2, 5.2, -1.6], [-3.8, 1.95, -1.5], [-2.6, 1.95, -1.9], [-4.3, .1, .4], [-3.9, .1, 1.7], [-3, .1, 2.6], [-1.2, .1, 3.7], [1.4, .1, 3.7], [3.6, 1.8, .4], [2.5, .7, .5], [-1.9, 2.4, -.2]];
     return { group: g, tick, glints };
   },
+
+  /* ---------- Cinderwire: a few lands, one lumen well, and two armies who both want it ---------- */
+  'cinderwire'() {
+    const g = new THREE.Group(), LOOP = 14, R = 4.7, SEED = 5.1, UP = .2;
+    g.add(land(R, () => '#33232f', ['#7c566b', '#64465e', '#4c3850'], SEED));
+    /* the lands: everything nearer to one middle than to any other, as on the game's map */
+    const MID = [[0, .1], [-2.95, -1.35], [-2.95, 1.6], [2.95, -1.35], [2.95, 1.6], [0, -3], [0, 3.1]];
+    const PAINT = { you: ['#ff9238', '#c04e28'], ally: ['#ffcb4a', '#a8682a'], bot: ['#45c8ff', '#2f7fae'], bot2: ['#a3a6ff', '#6660b4'], none: ['#a3949a', '#5a414c'] };
+    const shape = (i, gap, rim) => {
+      let p = []; for (let k = 0; k < 40; k++) { const a = k / 40 * 6.2832, d = R * rim * (1 + Math.sin(a * 3 + SEED) * .06 + Math.sin(a * 5 + SEED * 2) * .05); p.push([Math.cos(a) * d, Math.sin(a) * d / 1.12]); }
+      MID.forEach((m, j) => { if (j === i) return; const [ax, az] = MID[i], l = Math.hypot(m[0] - ax, m[1] - az), nx = (m[0] - ax) / l, nz = (m[1] - az) / l, side = q => (q[0] - ax) * nx + (q[1] - az) * nz - l / 2 + gap, out = []; p.forEach((q, k) => { const w = p[(k + 1) % p.length], a = side(q), b = side(w); if (a <= 0) out.push(q); if (a * b < 0) out.push([q[0] + (w[0] - q[0]) * a / (a - b), q[1] + (w[1] - q[1]) * a / (a - b)]); }); p = out; });
+      return new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));
+    };
+    const slab = (i, gap, rim, h, c) => { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shape(i, gap, rim), { depth: h, bevelEnabled: false }), new THREE.MeshLambertMaterial({ color: c })); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; g.add(m); return m.material.color; };
+    const lands = ['bot', 'you', 'ally', 'bot2', 'bot', 'none', 'none'].map((k, i) => [slab(i, .07, .93, UP - .015, PAINT[k][0]), slab(i, .22, .88, UP, PAINT[k][1])]);
+    for (let i = 1; i < 7; i++) { const [x, z] = MID[i], [cx, cz] = MID[0], m = new THREE.Mesh(new THREE.BoxGeometry(Math.hypot(x - cx, z - cz), .03, .15), new THREE.MeshLambertMaterial({ color: '#d9b9a4' })); m.position.set((x + cx) / 2, UP + .005, (z + cz) / 2); m.rotation.y = -Math.atan2(z - cz, x - cx); m.receiveShadow = true; g.add(m); }
+
+    /* Squads: who, where they walk [time, x, z], when each of the three joins, and when each falls. */
+    const W = [-1.05, -.45], X = [-1.05, 1.05], Y = [1.05, -.45], Z = [1.05, 1.05], H = i => [MID[i][0], MID[i][1]], C0 = [.95, .4];
+    const SQUADS = [
+      { k: 'you', walk: [[.6, ...H(1)], [2.5, ...W]], end: [9.72, 4.1, 10.3] }, { k: 'ally', walk: [[.8, ...H(2)], [2.7, ...X]], end: [10.6, 9.1, 11] },
+      { k: 'you', walk: [[0, ...H(1)]], from: 12.3 }, { k: 'ally', walk: [[0, ...H(2)]], from: 12.7 },
+      { k: 'bot', walk: [[0, ...C0]], end: [4.36, 3.5, 5.2] },
+      { k: 'bot2', walk: [[6.3, ...H(3)], [8.2, ...Y], [11.9, ...Y], [13.6, ...H(3)]], end: [99, 9.4, 99] }, { k: 'bot', walk: [[6.5, ...H(4)], [8.4, ...Z], [11.9, ...Z], [12.7, ...C0]], end: [10.1, 99, 99] },
+      { k: 'bot', walk: [[0, ...H(4)]], from: 13 }, { k: 'bot2', walk: [[0, ...H(3)]], from: 13.6, only: 1 }, { k: 'bot', walk: [[0, ...C0]], from: 13.2, only: 0 },
+    ];
+    const SPOT = [[.42, 0], [-.3, -.44], [-.26, .46]], FIGHTS = [[2.6, 5.2], [8.3, 11]];
+    const kit = (n, mat, bright) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), mat, n); m.frustumCulled = false; m.setColorAt(0, C.set('#fff')); m.castShadow = bright > 1; m.bright = bright; g.add(m); return m; };
+    const lit = kit(330, new THREE.MeshLambertMaterial(), 1.8), glow = kit(240, new THREE.MeshBasicMaterial(), 1), flash = new THREE.PointLight('#ffb35c', 0, 6, 1.1); g.add(flash);
+    const box = (m, x, y, z, w, h, d, c) => { if (m.count >= m.instanceMatrix.count) return; m.setMatrixAt(m.count, M4.makeScale(w, h, d).setPosition(x, y + UP, z)); m.setColorAt(m.count++, C.set(c).multiplyScalar(m.bright)); };
+    const bits = (x, z, age, n, seed, cols, big = 1) => { if (age < 0 || age > .7) return; for (let k = 0; k < n; k++) { const q = k / n * 6.283 + rnd(seed, k), v = (.5 + rnd(k, seed, 2) * 1.5) * big, s = (.09 + rnd(k, seed) * .12) * big ** .5 * (1 - age / .7); box(glow, x + Math.cos(q) * v * age, .3 + (1.6 + rnd(k, 5, seed) * 1.6) * age * big ** .5 - 3.4 * age * age, z + Math.sin(q) * v * age, s, s, s, cols[k % cols.length]); } };
+    const FIRE = ['#fff0b0', '#ffb53c', '#f0602f'], ICE = ['#ffffff', '#a8ecff', '#4cc4ff'];
+    const at = (w, u) => { if (u <= w[0][0]) return [w[0][1], w[0][2], 0]; for (let i = 1; i < w.length; i++) if (u < w[i][0]) { const a = w[i - 1], b = w[i], k = (u - a[0]) / (b[0] - a[0]), move = Math.hypot(b[1] - a[1], b[2] - a[2]) > .01; return [a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k, move ? Math.sign(b[1] - a[1]) || 1 : 0]; } const e = w[w.length - 1]; return [e[1], e[2], 0]; };
+    /* a person in a coat and hat with a long rifle, or a thin machine with a visor. dir: 1 faces the Robots */
+    const person = (x, y, z, s, dir, step, kick, c) => { const b = (m, dx, dy, dz, w, h, d, q) => box(m, x + dx * dir * s, y + dy * s, z + dz * s, w * s, h * s, d * s, q); b(lit, step * .1, .17, .1, .15, .34, .15, '#3b2b30'); b(lit, -step * .1, .17, -.1, .15, .34, .15, '#3b2b30'); b(lit, 0, .52, 0, .32, .42, .42, c); b(lit, -.21, .56, 0, .14, .3, .3, '#5f6b45'); b(lit, .02, .84, 0, .25, .22, .25, '#e0a27a'); b(lit, .02, .97, 0, .42, .07, .42, '#8a5a42'); b(lit, 0, 1.03, 0, .26, .1, .26, '#8a5a42'); b(lit, .3 - kick, .56, .17, .66, .09, .09, '#33282e'); };
+    const robot = (x, y, z, s, dir, step, kick, c) => { const b = (m, dx, dy, dz, w, h, d, q) => box(m, x + dx * dir * s, y + dy * s, z + dz * s, w * s, h * s, d * s, q); b(lit, step * .1, .2, .11, .1, .4, .1, '#3f5268'); b(lit, -step * .1, .2, -.11, .1, .4, .1, '#3f5268'); b(lit, 0, .46, 0, .18, .14, .26, '#3f5268'); b(lit, .02, .68, 0, .34, .32, .5, c); b(lit, .08, .97, 0, .26, .2, .24, '#eef7ff'); b(glow, .22, .97, 0, .05, .08, .24, '#46e0ff'); b(lit, .28 - kick, .6, -.24, .56, .13, .13, '#50647c'); };
+    const COAT = { you: '#ff8a34', ally: '#ffc94a', bot: '#4fc4ff', bot2: '#a4a8ff' };
+    const well = new THREE.Group(); for (const [x, y, z, s] of [[0, .62, 0, .5], [-.34, .3, .18, .28], [.36, .34, .1, .3]]) { const m = new THREE.Mesh(new THREE.OctahedronGeometry(s), new THREE.MeshLambertMaterial({ color: '#f4e2ff', emissive: '#a070d8' })); m.scale.y = 1.35; m.position.set(x, y, z); m.castShadow = true; well.add(m); } well.position.set(0, UP, -1.05); g.add(well);
+
+    const tick = t => {
+      const u = t % LOOP; lit.count = glow.count = 0; let light = 0; const warm = ease((u - 5.4) / .5) - ease((u - 11.2) / .5);
+      lands[0].forEach((c, i) => c.set(PAINT.bot[i]).lerp(C.set(PAINT.you[i]), warm));
+      for (const [at, cols] of [[5.4, FIRE], [11.2, ICE]]) bits(0, -1.05, u - at, 18, at, cols, 2);
+      // the well's light climbs in thin slices, in the colour of whoever holds it
+      const beam = '#' + C.set('#9fd8ff').lerp(new THREE.Color('#ffc27a'), warm).getHexString(); for (let k = 0; k < 9; k++) { const y = (k + t * .9 % 1) / 9; box(glow, 0, 1.4 + y * 2.3, -1.05, .5 * (1 - y), .1, .5 * (1 - y), k % 3 ? beam : '#f6e6ff'); }
+      well.children[0].position.y = .66 + Math.sin(t * 1.3) * .06;
+      SQUADS.forEach((q, n) => {
+        const from = q.from || 0; if (u < from) return; const res = q.k === 'you' || q.k === 'ally', dir = res ? 1 : -1, [x, z, go] = at(q.walk, u);
+        SPOT.forEach(([sx, sz], i) => {
+          if (q.only !== undefined && q.only !== i) return;
+          const px = x + sx * dir, pz = z + sz, end = q.end ? q.end[i] : 99, born = from ? Math.min(1, (u - from - i * .08) / .2) : 1; if (born <= 0) return;
+          if (u >= end) { bits(px, pz, u - end, 8, n * 5 + i, res ? FIRE : ICE); return; }
+          const face = go || dir, fight = !go && Math.abs(x) < 1.3 && FIGHTS.find(f => u > f[0] && u < f[1]); let kick = 0;
+          if (fight) { const beat = u * 1.7 + rnd(n, i) , age = (beat % 1) / 1.7, shot = Math.floor(beat); if (age < .16 && rnd(shot, n, i) < .75) {
+            kick = .1 * (1 - age / .16); const tx = -px * 1.05 - .1 * dir, tz = pz * .5 + (rnd(shot, i, n) - .5) * 1.1, a = age / .16; box(glow, px + dir * .56, .5, pz + (res ? .15 : -.2), .17 * (1 - a), .17 * (1 - a), .17, '#fff6d0');
+            for (const e of [0, .07, .14]) { const k = Math.min(1, a + e); box(glow, px + dir * .5 + (tx - px - dir * .5) * k, .5, pz + (tz - pz) * k, .15, .06, .06, res ? '#ffd45c' : '#b8f3ff'); } } }
+          (res ? person : robot)(px, go ? Math.abs(Math.sin(u * 9 + i)) * .05 : 0, pz, 1.12 * born, face, go ? Math.sin(u * 9 + i * 1.7) : 0, kick, COAT[q.k]);
+        });
+      });
+      // a mortar shell from the Resistance, then a sky lance from the Robots
+      const m = (u - 3.3) / 1.05; if (m > 0 && m < 1) { const x = -2.9 + 3.6 * m, y = .5 + Math.sin(m * Math.PI) * 2.6; box(glow, x, y, 1.2 - .6 * m, .2, .2, .2, '#ffb53c'); for (let k = 1; k < 5; k++) { const a = m - k * .035; if (a > 0) box(glow, -2.9 + 3.6 * a, .5 + Math.sin(a * Math.PI) * 2.6, 1.2 - .6 * a, .13 - k * .02, .13 - k * .02, .13, '#e88a54'); } }
+      bits(.75, .5, u - 4.35, 26, 9, FIRE, 2.2); if (u > 4.35 && u < 4.7) { light = 9 * (1 - (u - 4.35) / .35); flash.color.set('#ffb35c'); flash.position.set(.7, 1, 1); }
+      const l = u - 9.65; if (l > -.6 && l < 0) for (let k = 0; k < 10; k++) { const a = k * .628 + u * 2; box(glow, -1.2 + Math.cos(a) * .75, .03, -.4 + Math.sin(a) * .62, .1, .04, .1, '#7fe6ff'); }
+      if (l > 0 && l < .4) { const w = .42 * (1 - l / .4); box(glow, -1.2, 2.1, -.4, w, 4.2, w, '#dcf8ff'); light = 9 * (1 - l / .4); flash.color.set('#6fd8ff'); flash.position.set(-1.2, 1, .2); } bits(-1.2, -.4, l, 22, 4, ICE, 2);
+      flash.intensity = light;
+      for (const k of [lit, glow]) { k.instanceMatrix.needsUpdate = true; k.instanceColor.needsUpdate = true; }
+    };
+    const glints = [[0, 1.5, -1.05], [-.3, .7, -.8], [.4, .8, -.9], [-4, .25, -.4], [-4.1, .25, .9], [-3.4, .25, 2.4], [-1.5, .25, 3.5], [.6, .25, 3.8], [2.4, .25, 3.1], [-2.6, .25, -2.8], [-1, .25, -3.8], [1.3, .25, -3.6], [3.7, .25, .2]];
+    tick(0); return { group: g, tick, glints };
+  },
 };
 
 /* ---------- islands with no game yet: only a shape ---------- */
