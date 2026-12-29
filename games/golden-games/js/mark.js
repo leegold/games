@@ -21,7 +21,7 @@ GG.mark = t => {
     cx.fillStyle = c; cx.fillRect(x, y, 1, 1);
   }
 };
-const size = () => { const s = innerHeight < 480 ? 3 : innerWidth < 760 ? 4 : innerWidth < 1100 ? 5 : 6; cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px'; };
+const size = () => { const s = innerHeight < 480 ? 3 : innerWidth < 760 ? 4 : innerWidth < 1100 ? 5 : innerWidth < 1500 || innerHeight < 800 ? 6 : innerWidth < 2300 || innerHeight < 1100 ? 8 : 10; cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px'; };
 addEventListener('resize', size); size(); GG.mark(0);
 setInterval(() => { if (!document.hidden && !GG.still.matches && scrollY < 200) GG.mark(performance.now() / 1000); }, 120);
 

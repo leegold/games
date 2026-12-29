@@ -60,3 +60,20 @@ footer{background:var(--deep);color:var(--mauve);font-size:15px;padding-bottom:3
 }
 @media(max-height:480px) and (orientation:landscape){#sky{min-height:380px;height:100svh}#card{inset-block-end:14px}#card>*{max-width:340px}#info h2{font-size:36px;margin-bottom:4px}#info p{font-size:15px;line-height:1.35}#info dl{margin-top:6px}#info dl div:nth-child(3){display:none}#info dd,#info dt{line-height:1.2}#go{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Large screens: edge to edge, with bigger text to match. Sizes follow the smaller of width and height. */
+@media(min-width:1500px){
+ body{font-size:clamp(17px,min(.96vw,2.1vh),27px)}
+ #top,#card,.wrap{max-width:none;padding-inline:clamp(56px,4vw,130px)}
+ nav a,nav button{font-size:1em;padding-inline:.9em;text-shadow:0 1px 2px #3a2850,0 0 6px #3a2850,0 0 14px #3a2850}
+ #card>*{max-width:29em}
+ #info h2{font-size:clamp(64px,min(5vw,11vh),116px)}
+ #info dt{font-size:.84em}
+ #play,.out{font-size:1.06em;min-height:3em}#play{max-width:17em}
+ #go button{width:3.2em;height:auto;min-height:52px;font-size:1em}
+ #news h2,#about h2,#make h2{font-size:clamp(48px,3.4vw,96px)}
+ #board{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #board .d,#board b{font-size:.88em}#board h3{font-size:1.75em}
+ #about p,#make p{font-size:1.1em;max-width:72ch}
+ footer{font-size:.9em}
+}
+@media(min-width:3000px){#board{grid-template-columns:repeat(6,minmax(0,1fr))}}

@@ -81,18 +81,18 @@ void main(){
 const flat = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post), flatCam = new THREE.Camera(); quad.frustumCulled = false; flat.add(quad);
 
 /* ---------- framing ---------- */
-let wide = true;
+let wide = true, spread = 1;
 function size() {
   const w = box.clientWidth, h = box.clientHeight, px = w * h > 1.7e6 ? 3 : 2, lw = Math.ceil(w / px), lh = Math.ceil(h / px);
   wide = w > 760 || w > h; ren.setPixelRatio(1); ren.setSize(lw, lh, false); canvas.style.width = lw * px + 'px'; canvas.style.height = lh * px + 'px'; rt.setSize(lw, lh); U.r.value.set(lw, lh);
   // How much of the view the island may fill, and where its middle sits.
-  // On a very wide screen it stays beside the text column (1360 wide in style.css), so the page as a whole is centred.
-  const col = wide ? Math.min(w, 1360) : w, at = x => .5 + (x - .5) * col / w;
-  const fitW = wide ? .56 * col : .96 * w, fitH = wide ? .66 * h : .44 * h, cx = at(wide ? .69 : .5), cy = wide ? .5 : .375, half = Math.tan(cam.fov * PI / 360);
+  // Large screens use their full width: the front island sits mid-way between the text and the right edge, and the ones beside it spread out to that edge.
+  const fitW = wide ? .56 * w : .96 * w, fitH = wide ? .66 * h : .44 * h, cx = wide ? .69 - .03 * Math.max(0, Math.min(1, (w - 1360) / 400)) : .5, cy = wide ? .5 : .375, half = Math.tan(cam.fov * PI / 360);
   const perPx = Math.max(10.4 / fitW, 8.2 / fitH), dist = perPx * h / 2 / half, el = .36;
+  spread = wide ? Math.max(1, Math.min(1.75, (((1 - cx) * w - 20) * perPx * (dist + RING * 1.88) / dist - 5.2) / RING)) : 1;
   cam.aspect = w / h; cam.near = NEAR; cam.position.set(0, Math.sin(el) * dist + .3, Math.cos(el) * dist); cam.lookAt(0, .3, 0);
   cam.setViewOffset(w, h, (.5 - cx) * w, (.5 - cy) * h, w, h); cam.updateProjectionMatrix();
-  U.hz.value = wide ? .56 : .6; U.calm.value = !wide ? .36 : h < 480 ? .34 : .62; U.sunp.value.set(lw * at(wide ? h < 480 ? .485 : .43 : .13), lh * (U.hz.value + (wide ? .055 : .035)));
+  U.hz.value = wide ? .56 : .6; U.calm.value = !wide ? .36 : h < 480 ? .34 : .62; U.sunp.value.set(lw * (wide ? h < 480 ? .485 : .43 : .13), lh * (U.hz.value + (wide ? .055 : .035)));
   wake();
 }
 
@@ -102,7 +102,7 @@ function draw(dt) {
   T += dt; ring += (want - ring) * (GG.still.matches ? 1 : 1 - Math.exp(-dt * 4.2));
   list.forEach((o, i) => {
     let a = (i - ring) / N * 2 * PI; const front = (1 + Math.cos(a)) / 2;
-    o.hold.position.set(Math.sin(a) * RING, (front - 1) * 3.4 + Math.sin(T * .5 + i * 2.1) * .13, (Math.cos(a) - 1) * RING * 2);
+    o.hold.position.set(Math.sin(a) * RING * spread, (front - 1) * 3.4 + Math.sin(T * .5 + i * 2.1) * .13, (Math.cos(a) - 1) * RING * 2);
     if (drag !== o) { o.spin += o.v * dt; o.v *= Math.exp(-dt * 2.2); }
     o.group.rotation.y = o.spin + Math.sin(T * .16 + i) * .16 - Math.sin(a) * .25;
     for (const m of o.mats) m.opacity = o.game ? Math.min(1, .5 + front * .7) : .24 + front * front * .26;
