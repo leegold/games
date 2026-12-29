@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Roar Deal</title>
+<meta name="description" content="Roar Deal is a multiplayer card game with dinosaurs, in the family of Crazy Eights. Match the colour or number, be first to empty your hand, and send 3D dinosaurs charging onto the table to stomp, chomp, spin or rob the other players. Two to six players join from their own phones or computers with a four-letter code, or one person plays against the computer. Cartoon jungle look with original music. Plays by touch, keyboard or mouse.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Titan+One&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="demo">
+<canvas id="view" aria-label="The card table in a jungle clearing"></canvas>
+<div id="tags"></div>
+<header id="bar"><div id="code"></div><nav><button id="b-snd" aria-label="Sound"></button><button id="b-menu" aria-label="Menu"></button></nav></header>
+<section id="dock"><div id="line"><div id="news" role="status"></div><div id="say"></div><div id="acts"></div></div><div id="hand" role="group" aria-label="Your cards"></div></section>
+<div id="pick" hidden></div>
+<div id="sheet"><div class="title"><h1>Roar<br>Deal</h1><p class="load">Waking the dinosaurs…</p></div></div>
+<script src="lib/three-0.160.0.min.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/dinos.js"></script>
+<script src="js/world.js"></script>
+<script src="js/net.js"></script>
+<script src="js/table.js"></script>
+<script src="js/host.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

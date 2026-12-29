@@ -9,7 +9,7 @@ One Cloudflare Worker, named `games`, serves every game and the landing page at 
 | `<name>.games.leegold.com` | The game in `games/<name>/` |
 | `games.leegold.com` | The landing page in `games/golden-games/` |
 | `games.leegold.com/guide/` | The guide in `games/golden-games/guide/`. `/guide` redirects to it |
-| `cinderwire.games.leegold.com/live/<CODE>` | The live room for a shared Cinderwire war (WebSocket only) |
+| `<name>.games.leegold.com/live/<CODE>` | The live room for a shared game of Cinderwire or Roar Deal (WebSocket only) |
 | A path that doesn't exist in a game or the landing page | 404 |
 
 ## What happens when someone opens a game
@@ -30,9 +30,9 @@ The landing page works the same way: opening it costs about one Worker request.
 
 Every game's files can be reached from every game's subdomain, for example `/ninth-salvo/js/main.js` on another game's address. That is harmless, because they are all public.
 
-## Cinderwire's shared wars
+## Shared games
 
-One shared screen runs the war and up to four phones join it with a four-letter code. [`cinderwire-live.js`](../cinderwire-live.js) passes the messages between them. Each code has its own `Room`, a [Durable Object](https://developers.cloudflare.com/durable-objects/), which works on the free plan.
+Cinderwire and Roar Deal can be played on several screens. One device, the shared screen, runs the game and others join it with a four-letter code: up to four phones in Cinderwire, and up to six players in Roar Deal, whose shared screen can also be one of the players. `SHARED` in `worker.js` lists these games, and each game has its own set of codes. [`cinderwire-live.js`](../cinderwire-live.js) passes the messages between them. Each code has its own `Room`, a [Durable Object](https://developers.cloudflare.com/durable-objects/), which works on the free plan.
 
 - A room only passes messages on. The rules run in the shared screen's browser, and phones can reach nobody but the shared screen.
 - A room keeps one thing: the random id of the shared screen that opened it, so nobody else can take the code. It clears itself about a day after the shared screen leaves.
@@ -74,7 +74,7 @@ The repo and its Actions logs are public. GitHub hides secret values in the logs
 |-|-|
 | `games/<name>/` | One game: its whole site |
 | `games/golden-games/` | The landing page |
-| `cinderwire-live.js` | The live rooms for shared Cinderwire wars |
+| `cinderwire-live.js` | The live rooms for shared games of Cinderwire and Roar Deal |
 | `worker.js` | Matches an address to a game or the landing page |
 | `wrangler.jsonc` | The Worker's Cloudflare settings |
 | `scripts/games.mjs` | Lists and checks the games; the other scripts use it |

@@ -55,9 +55,9 @@ Golden Games, the landing page, sits beside the games in `games/golden-games/` a
 
 - **Instead of:** a separate Worker or folder, which would mean a second setup for one page.
 
-## Cinderwire has a live service
+## Cinderwire and Roar Deal share a live service
 
-Phones and a shared screen need something to pass messages between them, so Cinderwire is the one game with server code. It is a small Durable Object inside the `games` Worker. Decided on 2026-12-29.
+Phones and a shared screen need something to pass messages between them, so Cinderwire has server code. It is a small Durable Object inside the `games` Worker. Decided on 2026-12-29. Roar Deal uses the same rooms, so there is one service to look after; the file keeps its first name, `cinderwire-live.js`.
 
 - **Instead of:** a separate Worker, which would need its own deploy and token, or direct connections between devices, which some networks block.
 - **Accepted cost:** `wrangler rollback` can't go back past the release that added it, and undoing that release takes care. The [runbook](runbook.md#undo-a-bad-release) says how.

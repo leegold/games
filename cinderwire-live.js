@@ -1,6 +1,7 @@
-/* Cinderwire live rooms, for games.leegold.com. One room per code. It only passes messages between the shared screen,
-   which runs the war, and the phones; it never reads them. Phones can reach the shared screen and nobody else, and the
-   shared screen says which phones a message is for, so secret plans stay secret. */
+/* Live rooms for Cinderwire and Roar Deal, on games.leegold.com. One room per game and code. It only passes messages
+   between the device that opened the game, which runs it (the shared screen), and the others (the phones); it never reads
+   them. Phones can reach the shared screen and nobody else, and the shared screen says which phones a message is for, so
+   secret plans and hands stay secret. */
 import { DurableObject } from 'cloudflare:workers';
 const DAY = 864e5, MAX = 65536, SEATS = 12;
 const refuse = why => { const [c, s] = Object.values(new WebSocketPair()); s.accept(); s.close(4000, why); return new Response(null, { status: 101, webSocket: c }); };
@@ -22,5 +23,5 @@ export class Room extends DurableObject {
   webSocketClose(ws, code) { try { ws.close(code >= 3000 ? code : 1000); } catch { /* already closed */ } }
   async alarm() { if (this.ctx.getWebSockets('host').length) return this.ctx.storage.setAlarm(Date.now() + DAY); for (const w of this.ctx.getWebSockets()) w.close(4000, 'none'); await this.ctx.storage.deleteAll(); }
 }
-// worker.js passes requests on Cinderwire's own address to this first. It returns null for anything but /live/CODE.
-export const live = (req, env) => { const m = new URL(req.url).pathname.match(/^\/live\/([A-Z]{4})$/); if (!m) return null; if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 }); const from = req.headers.get('Origin'); if (from && new URL(from).host !== new URL(req.url).host) return new Response('Wrong site', { status: 403 }); return env.ROOMS.getByName('cinderwire-' + m[1]).fetch(req); };
+// worker.js passes requests on those games' own addresses to this first, with the game's name, which keeps their rooms apart. It returns null for anything but /live/CODE.
+export const live = (req, env, game) => { const m = new URL(req.url).pathname.match(/^\/live\/([A-Z]{4})$/); if (!m) return null; if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected a WebSocket', { status: 426 }); const from = req.headers.get('Origin'); if (from && new URL(from).host !== new URL(req.url).host) return new Response('Wrong site', { status: 403 }); return env.ROOMS.getByName(game + '-' + m[1]).fetch(req); };

@@ -1,0 +1,117 @@
+:root{color-scheme:light;--ink:#2a1a3a;--deep:#33214f;--paper:#fff6e2;--sand:#f3dcae;--sun:#f6b91a;--hot:#f0572c;--c0:#f0572c;--c1:#0f9d98;--c2:#9450cf;--c3:#f6b91a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#5cae5c;overscroll-behavior:none}
+body{font:700 16px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.big,#say b,#news b,.code{font-family:"Titan One","Arial Black",sans-serif;font-weight:400;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;border-radius:14px;min-height:46px;padding:8px 18px;background:var(--sand);touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
+button[disabled]{opacity:.5;cursor:default}
+svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+#bar{position:fixed;left:10px;right:10px;top:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:3}
+#bar button{pointer-events:auto;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;background:var(--deep);color:var(--paper);border-radius:50%}
+#bar nav{display:flex;gap:8px;margin-left:auto}
+#code:not(:empty){background:var(--deep);color:var(--paper);border-radius:22px;padding:6px 16px;font-size:14px;line-height:1.3}
+#code b{font:400 21px/1 "Titan One",sans-serif;letter-spacing:.08em;color:var(--sun);margin-left:4px;vertical-align:-2px}
+
+.tag.up{margin-top:-46px}.shared .tag.up{margin-top:-64px}
+.tag{position:fixed;left:0;top:0;translate:-50% 0;background:var(--deep);color:var(--paper);border-radius:16px;padding:3px 5px 3px 11px;display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:14px;line-height:1.2;transition:background .2s,opacity .2s}
+.tag b{background:var(--paper);color:var(--ink);border-radius:12px;min-width:26px;height:24px;padding:0 6px;display:grid;place-items:center;font:400 15px/1 "Titan One",sans-serif}
+.tag i{font-style:normal;color:var(--sun);font-size:13px;display:flex;align-items:center;gap:2px}
+.tag i::before{content:"";width:9px;height:12px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--sun)}
+.tag.on{background:var(--sun);color:var(--ink)}
+.tag.on i{color:var(--ink)}.tag.on i::before{background:var(--ink)}
+.tag.one b{background:var(--hot);color:#fff;animation:beat .6s infinite alternate}
+.tag.off{opacity:.6}
+@keyframes beat{to{scale:1.18}}
+.shared .tag{font-size:19px;padding:5px 7px 5px 15px;border-radius:22px}.shared .tag b{height:32px;min-width:34px;font-size:21px;border-radius:16px}
+.demo #tags,.demo #dock,.demo #bar #code{display:none}
+
+#news{display:none;text-align:center;background:var(--paper);border-radius:20px;padding:8px 20px 9px;max-width:100%;font-size:15px;line-height:1.2;animation:pop .3s cubic-bezier(.3,1.8,.5,1)}
+#news.on{display:block}#news.on+#say{display:none}
+@keyframes pop{from{scale:.6;opacity:0}}
+#news b{display:block;font-size:24px;color:var(--hot)}
+.shared #news{font-size:22px;padding:10px 30px 12px}.shared #news b{font-size:38px}
+.busy .tag.up{opacity:0}
+
+#dock{position:fixed;left:0;right:0;bottom:0;z-index:2;pointer-events:none}
+#line{position:absolute;left:0;right:0;bottom:100%;display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:center;gap:10px;padding:0 10px 10px;min-height:62px}
+#say{background:var(--deep);color:var(--paper);border-radius:18px;padding:7px 15px 8px 10px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.2}
+#say b{display:block;white-space:nowrap;font-size:19px}
+#say canvas{width:34px;height:34px;flex:none;border-radius:50%}
+#say.me{background:var(--paper);color:var(--ink)}
+#acts{flex:none;display:flex;gap:8px;pointer-events:auto}
+#acts button,.btn{font:400 18px/1 "Titan One",sans-serif;background:var(--paper);min-height:50px;box-shadow:0 4px 0 #00000038}
+#acts button:active,.btn:active{translate:0 3px;box-shadow:0 1px 0 #00000038}
+#acts .roar{background:var(--hot);color:#fff;font-size:23px;animation:beat .5s infinite alternate}
+#acts .catch{background:var(--sun)}
+.shared #hand{display:none}
+.shared #say{font-size:19px;padding:10px 24px 11px 14px;border-radius:26px}.shared #say b{font-size:29px}.shared #say canvas{width:50px;height:50px}
+kbd{font:700 13px/1 Nunito,sans-serif;opacity:.6;margin-left:7px}
+@media(pointer:coarse){kbd{display:none}}
+
+#hand{position:relative;pointer-events:none}
+#hand button{position:absolute;left:0;top:0;padding:0;min-height:0;background:none;border-radius:12px;pointer-events:auto;transition:transform .28s cubic-bezier(.3,1.3,.5,1),filter .2s;transform-origin:50% 100%}
+#hand canvas{display:block;width:100%;height:100%;border-radius:12px;box-shadow:0 2px 7px #1a0f2a66}
+#hand button.no{filter:brightness(.62) saturate(.75)}
+#hand .new canvas{animation:in .4s backwards}
+#hand button.nope canvas{animation:nope .3s}
+@keyframes in{from{translate:0 -160px;opacity:0;scale:.6}}
+@keyframes nope{25%{translate:-7px}75%{translate:7px}}
+@media(hover:hover){#hand button:hover:not(.no) canvas{translate:0 -8px}#hand canvas{transition:translate .12s}}
+
+#pick{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--deep);color:var(--paper);border-radius:26px 26px 0 0;padding:16px 16px 20px;display:grid;gap:12px;justify-items:center;animation:up .2s}
+@keyframes up{from{translate:0 60px;opacity:0}}
+#pick h2{font-size:23px}
+#pick .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:min(560px,100%)}
+#pick .col{flex:1 1 120px;min-height:74px;color:#fff;font:400 20px/1 "Titan One",sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;text-shadow:0 2px 0 #0004}
+#pick .col canvas{width:34px;height:34px;flex:none;border-radius:50%}
+#pick .who{flex:1 1 140px;color:var(--ink);background:var(--paper);min-height:58px}
+#pick .who small{display:block;font-size:14px;opacity:.75}
+#pick .plain{background:none;color:var(--paper);text-decoration:underline}
+
+#sheet{position:fixed;inset:0;z-index:5;display:grid;place-items:center;overflow:auto;padding:14px}
+#sheet:empty{display:none}
+#sheet.dim{background:#1d1133b8}
+#sheet>.box{background:var(--paper);border-radius:28px;padding:24px clamp(18px,5vw,34px) 26px;width:min(620px,100%);display:grid;gap:15px;box-shadow:0 8px 0 #1d113355}
+#sheet>.small{width:min(420px,100%)}
+#sheet h2{font-size:clamp(28px,7vw,38px)}
+#sheet h3{font-size:20px}
+.btn.main{background:var(--hot);color:#fff;font-size:23px;min-height:60px}
+.btn{background:var(--sand)}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row>*{flex:1 1 130px}
+.title{align-self:stretch;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2vh 0 1vh;text-align:center;gap:16px}
+.title h1{font-size:clamp(76px,min(25vw,19vh),190px);line-height:.84;color:var(--paper);text-shadow:0 .035em 0 var(--hot),0 .07em 0 var(--hot),0 .1em 0 #a92f12,0 .125em 0 #7c2010;rotate:-4deg;letter-spacing:.01em}
+.title .load{background:var(--deep);color:var(--paper);border-radius:20px;padding:10px 20px}
+.menu{background:var(--paper);border-radius:28px;padding:18px;width:min(410px,100%);display:grid;gap:11px;box-shadow:0 8px 0 #1d113344}
+.wide .title{justify-content:center;align-items:flex-start;width:100%;padding-left:5vw;gap:5vh;text-align:left}
+.wide .title h1{font-size:min(15vw,31vh)}
+.code{font-size:clamp(64px,19vw,120px);letter-spacing:.09em;color:var(--hot);line-height:1;text-align:center;margin-right:-.09em}
+.folk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:0;margin:0;list-style:none}
+.folk li{background:var(--sand);border-radius:14px;padding:9px 12px;display:flex;align-items:center;gap:9px;line-height:1.2}
+.folk li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--f);box-shadow:inset 0 0 0 3px #0002;flex:none}
+.folk li.ai{background:none;box-shadow:inset 0 0 0 2px var(--sand)}
+.folk small{display:block;font-size:13px;opacity:.75}
+.seg{display:flex;background:var(--sand);border-radius:14px;padding:4px;gap:3px}
+.seg button{flex:1;background:none;padding:6px 8px;min-height:44px;border-radius:11px;line-height:1.15}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+label{display:grid;gap:5px}
+input{border:3px solid var(--sand);background:#fff;border-radius:14px;padding:10px 14px;font-size:20px;width:100%;user-select:text;-webkit-user-select:text}
+#j-code{font:400 44px/1 "Titan One",sans-serif;letter-spacing:.2em;text-align:center;text-transform:uppercase}
+.bad{background:#ffd9cc;border-radius:14px;padding:10px 14px}
+.dinos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 18px;margin:0;padding:0;list-style:none;font-weight:600;line-height:1.3;font-size:15px}
+.dinos li{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center}.dinos canvas{width:62px}
+.dinos b{display:block;font:400 18px/1.15 "Titan One",sans-serif}
+.score{display:grid;gap:6px;margin:0;padding:0;list-style:none;font-size:17px}
+.score li{display:grid;grid-template-columns:1fr auto auto;gap:16px;background:var(--sand);border-radius:12px;padding:8px 14px}
+.score li.win{background:var(--sun)}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.side #dock{left:auto;width:46vw;top:56px}
+.side #line{position:static;padding:0 8px 8px;min-height:56px;justify-content:flex-start}
+.side #pick{left:auto;width:50vw;top:52px;border-radius:26px 0 0 0;padding:10px;align-content:center}.side #pick .col{min-height:52px}.side #pick .who{min-height:48px}
+.side #news{padding:6px 14px 7px;font-size:14px}.side #news b{font-size:21px}
+.side .title{gap:8px;padding:0 0 0 2vw}.side .title h1{font-size:min(15vw,29vh)}.side .menu{width:46vw;grid-template-columns:1fr 1fr;padding:10px;gap:8px;border-radius:22px}.side .menu .btn{min-height:44px;font-size:16px;padding:4px 8px}.side .menu .main{font-size:19px;grid-column:1/-1}.side .menu .row{display:contents}

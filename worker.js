@@ -7,10 +7,11 @@
 
 import { live } from "./cinderwire-live.js";
 
-// Cinderwire's live rooms, a Durable Object. Cloudflare needs the class exported from here.
+// The live rooms for games played on several screens, a Durable Object. Cloudflare needs the class exported from here.
 export { Room } from "./cinderwire-live.js";
 
 const HOME = "golden-games"; // also in scripts/games.mjs
+const SHARED = ["cinderwire", "roar-deal"]; // games with live rooms
 const NAME = /^([a-z0-9-]+)\.(?:games\.leegold\.com|localhost)$/;
 
 export default {
@@ -18,7 +19,7 @@ export default {
     const url = new URL(request.url);
     const name = url.hostname.match(NAME)?.[1] ?? HOME;
 
-    const room = name === "cinderwire" && live(request, env);
+    const room = SHARED.includes(name) && live(request, env, name);
     if (room) return room;
 
     const path = `/${name}${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`;

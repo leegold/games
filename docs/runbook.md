@@ -29,7 +29,7 @@ What a game needs to work here:
 - **Relative links:** `js/main.js`, not `/js/main.js`. A link starting with `/` works but uses up Worker requests.
 - **No `<base>` tag of its own.** The Worker adds one, and the first in the page wins.
 - **No SVG `url(#name)` references, or `#name` links added by JavaScript.** The added `<base>` makes them point at `/<name>/#name`. `#name` links written in the HTML are fine, because the Worker corrects them.
-- **No server code.** Games are static files. The one exception is Cinderwire, whose [shared wars](how-it-works.md#cinderwires-shared-wars) use a small live service.
+- **No server code.** Games are static files. The exceptions are Cinderwire and Roar Deal, whose [shared games](how-it-works.md#shared-games) use a small live service.
 - **Nothing that only works inside claude.ai**, such as `window.claude`, unless the game copes without it. Ninth Salvo does.
 
 ## Change a game
